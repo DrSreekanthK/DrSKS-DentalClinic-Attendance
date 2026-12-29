@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0B1F3A" />
   <title>Dr. S. K. Sreekanth Dental Clinic — Attendance</title>
   <link rel="manifest" href="manifest.json" />
@@ -16,362 +16,437 @@
       --gold: #D4AF37;
       --gold-soft: #F3E5AB;
       --text: #F8FAFC;
-      --muted: #94A3B8;
+      --muted: #CBD5E1;
       --green: #10B981;
       --amber: #F59E0B;
       --red: #EF4444;
-      --border: rgba(212, 175, 55, 0.28);
+      --border: rgba(212, 175, 55, 0.35);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--navy); color: var(--text); min-height: 100vh; padding-bottom: 48px; }
-    .container { max-width: 720px; margin: 0 auto; padding: 14px; }
 
-    /* Header */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #132F56 0%, var(--navy) 55%, #071426 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px 16px 56px;
+    }
+
+    .app-shell {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
     .header {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      background: linear-gradient(135deg, #091930, var(--navy-light));
-      border: 1px solid var(--border); border-radius: 16px; padding: 12px 14px;
-      margin-bottom: 14px; box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+      background: linear-gradient(135deg, #0E2747 0%, #08172B 100%);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
     }
-    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
-    .logo-wrap {
-      width: 48px; height: 48px; border-radius: 12px; overflow: hidden; flex-shrink: 0;
-      border: 2px solid var(--gold); background: #000; display: flex; align-items: center; justify-content: center;
-    }
-    .logo-wrap img { width: 100%; height: 100%; object-fit: cover; }
-    .brand-title { font-size: 1rem; font-weight: 800; color: var(--gold); line-height: 1.2; }
-    .brand-sub { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
-    .clock-pill {
-      text-align: right; flex-shrink: 0; background: rgba(0,0,0,0.28);
-      border: 1px solid var(--border); padding: 6px 10px; border-radius: 10px;
-    }
-    .clock-time { font-size: 0.92rem; font-weight: 700; color: var(--gold-soft); }
-    .clock-date { font-size: 0.68rem; color: var(--muted); }
 
-    /* Cards & UI */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-frame {
+      width: 68px;
+      height: 68px;
+      border-radius: 14px;
+      background: #FFFFFF;
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.16);
+    }
+
+    .logo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-title {
+      font-size: clamp(1.15rem, 2.5vw, 1.55rem);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--gold-soft);
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      margin-top: 4px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .status-group {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .live-clock {
+      font-variant-numeric: tabular-nums;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--gold);
+      background: rgba(11, 31, 58, 0.85);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--amber);
+    }
+
+    .dot.live { background: var(--green); }
+    .dot.error { background: var(--red); }
+
+    .grid {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
     .card {
-      background: var(--navy-card); border: 1px solid var(--border);
-      border-radius: 16px; padding: 16px; margin-bottom: 14px;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.22);
+      background: var(--navy-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
     }
-    .card h2 { font-size: 1.05rem; color: var(--gold); margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .card h3 { font-size: 0.92rem; color: var(--gold-soft); margin: 12px 0 8px; }
-    label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; margin-top: 10px; font-weight: 600; }
-    input, select, textarea {
-      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.16);
-      background: rgba(7, 20, 38, 0.85); color: var(--text); font-size: 0.92rem; outline: none;
-    }
-    input:focus, select:focus, textarea:focus { border-color: var(--gold); }
-    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    @media (max-width: 480px) { .row { grid-template-columns: 1fr; } }
 
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 11px 16px; border-radius: 10px; border: none; font-weight: 700;
-      font-size: 0.9rem; cursor: pointer; transition: opacity 0.15s; width: 100%; margin-top: 10px;
+    .card h2 {
+      font-size: 1.05rem;
+      color: var(--gold);
+      margin-bottom: 14px;
+      letter-spacing: 0.02em;
     }
-    .btn:active { opacity: 0.82; }
-    .btn-gold { background: var(--gold); color: #08162B; }
-    .btn-green { background: var(--green); color: #052E16; }
-    .btn-red { background: var(--red); color: #fff; }
-    .btn-amber { background: var(--amber); color: #1C1917; }
-    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--gold-soft); }
-    .btn-sm { padding: 7px 10px; font-size: 0.76rem; width: auto; margin-top: 0; border-radius: 8px; }
-    .btn-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 
-    /* Tabs */
-    .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; -webkit-overflow-scrolling: touch; }
-    .tab {
-      flex-shrink: 0; padding: 8px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
-      border: 1px solid var(--border); background: rgba(0,0,0,0.22); color: var(--muted); cursor: pointer;
+    .field {
+      margin-bottom: 12px;
     }
-    .tab.active { background: var(--gold); color: #08162B; border-color: var(--gold); }
-    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; }
-    .badge-green { background: rgba(16,185,129,0.2); color: #6EE7B7; border: 1px solid rgba(16,185,129,0.4); }
-    .badge-amber { background: rgba(245,158,11,0.2); color: #FCD34D; border: 1px solid rgba(245,158,11,0.4); }
-    .badge-red { background: rgba(239,68,68,0.2); color: #FCA5A5; border: 1px solid rgba(239,68,68,0.4); }
-    .badge-gold { background: rgba(212,175,55,0.2); color: var(--gold-soft); border: 1px solid var(--border); }
 
-    .item-card {
-      background: rgba(7, 20, 38, 0.7); border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 12px; padding: 12px; margin-bottom: 10px;
+    label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 5px;
     }
-    .item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .item-name { font-weight: 800; font-size: 0.96rem; color: #fff; }
-    .item-meta { font-size: 0.76rem; color: var(--muted); margin-top: 3px; line-height: 1.4; }
-    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
-    .stat-box { background: rgba(7,20,38,0.75); border: 1px solid var(--border); border-radius: 12px; padding: 10px; text-align: center; }
-    .stat-num { font-size: 1.25rem; font-weight: 800; color: var(--gold); }
-    .stat-lbl { font-size: 0.7rem; color: var(--muted); margin-top: 2px; }
-    .alert { padding: 10px 12px; border-radius: 10px; font-size: 0.82rem; margin-top: 10px; line-height: 1.4; }
-    .alert-err { background: rgba(239,68,68,0.18); border: 1px solid var(--red); color: #FECACA; }
-    .alert-ok { background: rgba(16,185,129,0.18); border: 1px solid var(--green); color: #A7F3D0; }
-    .alert-info { background: rgba(212,175,55,0.12); border: 1px solid var(--border); color: var(--gold-soft); }
-    .hidden { display: none !important; }
-    .map-link { color: #60A5FA; text-decoration: none; font-weight: 600; font-size: 0.74rem; }
-    .sync-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
+
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      background: #08172B;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--navy);
+      flex: 1;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--gold-soft);
+      border: 1px solid var(--border);
+    }
+
+    .log-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+
+    .log-item {
+      background: #08172B;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .log-name { font-weight: 700; color: var(--text); }
+    .log-meta { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16);
+      color: #6EE7B7;
+      white-space: nowrap;
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <!-- Top Header -->
-    <div class="header">
+  <div class="app-shell">
+    <header class="header">
       <div class="brand">
-        <div class="logo-wrap">
-          <img id="clinicLogoImg" src="logo.png" alt="Clinic Logo" onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='block';" />
-          <span id="logoFallback" style="display:none; color:#D4AF37; font-weight:900; font-size:0.9rem;">SKS</span>
+        <div class="logo-frame">
+          <img src="logo.png" alt="Dr. S. K. Sreekanth Dental Clinic Logo" onerror="this.style.display='none'" />
         </div>
         <div>
-          <div class="brand-title">Dr. S. K. Sreekanth Dental Clinic</div>
-          <div class="brand-sub">
-            <span id="syncIndicator" class="sync-dot" style="background:#F59E0B;"></span>
-            <span id="syncLabel">Local Mode (Add Firebase Config)</span> • Reg. 2908
-          </div>
-        </div>
-      </div>
-      <div class="clock-pill">
-        <div class="clock-time" id="liveTime">--:-- --</div>
-        <div class="clock-date" id="liveDate">---</div>
-      </div>
-    </div>
-
-    <!-- Staff / Temp Duty View -->
-    <div id="staffView" class="hidden">
-      <div class="card">
-        <h2>
-          <span id="staffViewTitle">Staff Attendance</span>
-          <span id="gpsStatusBadge" class="badge badge-amber">GPS Pending</span>
-        </h2>
-        <div id="staffSelectorWrap">
-          <label>Select Your Name</label>
-          <select id="staffSelect" onchange="renderStaffStatus()"></select>
-        </div>
-        <div id="lockedStaffBanner" class="alert alert-info hidden"></div>
-
-        <div id="staffShiftInfo" class="item-meta" style="margin-top:8px;"></div>
-
-        <label>Enter Your 4-Digit Personal PIN</label>
-        <input type="password" id="staffPinInput" maxlength="4" inputmode="numeric" placeholder="••••" />
-
-        <div class="btn-group">
-          <button class="btn btn-green" style="flex:1;" onclick="handlePunch('in')">Punch In</button>
-          <button class="btn btn-amber" style="flex:1;" onclick="handlePunch('out')">Punch Out</button>
-        </div>
-        <button class="btn btn-outline btn-sm" style="margin-top:10px; width:100%;" onclick="checkGpsStatus()">Refresh Clinic GPS Location</button>
-        <div id="staffFeedback"></div>
-      </div>
-
-      <!-- Leave / Substitute Request -->
-      <div class="card" id="leaveRequestCard">
-        <h2>Request Leave / Exchange Duty</h2>
-        <div class="row">
-          <div>
-            <label>Leave Date</label>
-            <input type="date" id="leaveDate" />
-          </div>
-          <div>
-            <label>Reason</label>
-            <input type="text" id="leaveReason" placeholder="e.g., Fever, Family function" />
-          </div>
-        </div>
-        <label>Substitute / Duty Exchange (Optional)</label>
-        <select id="subType" onchange="toggleSubFields()">
-          <option value="none">No Substitute</option>
-          <option value="exchange">Exchange with Clinic Staff</option>
-          <option value="temp">Appoint External Temporary Staff</option>
-        </select>
-        <div id="subExchangeWrap" class="hidden">
-          <label>Select Clinic Staff to Exchange With</label>
-          <select id="subExchangeStaff"></select>
-        </div>
-        <div id="subTempWrap" class="hidden">
-          <div class="row">
-            <div><label>Temp Staff Name</label><input type="text" id="subTempName" placeholder="Full Name" /></div>
-            <div><label>Mobile Number</label><input type="tel" id="subTempPhone" placeholder="10-digit mobile" /></div>
-          </div>
-          <label>Note / Relation</label>
-          <input type="text" id="subTempNote" placeholder="e.g., Friend, Nurse" />
-        </div>
-        <button class="btn btn-gold" onclick="submitLeaveRequest()">Submit Leave Request</button>
-        <div id="leaveFeedback"></div>
-      </div>
-
-      <!-- Personal 7-Day History -->
-      <div class="card">
-        <h2>My Recent Attendance (Last 7 Days)</h2>
-        <div id="staffHistoryList"></div>
-      </div>
-    </div>
-
-    <!-- Admin Login Gate -->
-    <div id="adminLoginView" class="hidden">
-      <div class="card">
-        <h2>Doctor Admin Login</h2>
-        <p class="item-meta">Enter your Admin PIN to manage staff, shifts, approvals, GPS geofencing, and salaries.</p>
-        <label>Admin PIN (default: 1234)</label>
-        <input type="password" id="adminPinInput" maxlength="6" inputmode="numeric" placeholder="••••" />
-        <button class="btn btn-gold" onclick="unlockAdmin()">Unlock Doctor Dashboard</button>
-        <div id="adminLoginError"></div>
-        <button class="btn btn-outline" onclick="switchToStaffKiosk()">Switch to General Staff Kiosk</button>
-      </div>
-    </div>
-
-    <!-- Admin Dashboard -->
-    <div id="adminView" class="hidden">
-      <div class="tabs">
-        <button class="tab active" onclick="showTab('overview', this)">Today</button>
-        <button class="tab" onclick="showTab('logs', this)">Logs</button>
-        <button class="tab" onclick="showTab('staff', this)">Staff & Shifts</button>
-        <button class="tab" onclick="showTab('approvals', this)">Approvals <span id="pendingCountBadge" class="badge badge-amber">0</span></button>
-        <button class="tab" onclick="showTab('salary', this)">Salary</button>
-        <button class="tab" onclick="showTab('settings', this)">Settings</button>
-      </div>
-
-      <!-- Tab: Overview -->
-      <div id="tab-overview">
-        <div class="stats">
-          <div class="stat-box"><div class="stat-num" id="statPresent">0</div><div class="stat-lbl">Present Today</div></div>
-          <div class="stat-box"><div class="stat-num" id="statLate">0</div><div class="stat-lbl">Late Today</div></div>
-          <div class="stat-box"><div class="stat-num" id="statPending">0</div><div class="stat-lbl">Pending Leaves</div></div>
-        </div>
-        <div class="card">
-          <h2>Today's Live Status <button class="btn btn-outline btn-sm" onclick="loadSampleData()">Load Sample</button></h2>
-          <div id="todayList"></div>
+          <h1 class="brand-title">Dr. S. K. Sreekanth Dental Clinic</h1>
+          <p class="brand-sub">Multidisciplinary &amp; Cosmetic Dentistry &bull; Reg. 2908 &bull; R.A. Puram, Chennai</p>
         </div>
       </div>
 
-      <!-- Tab: Logs -->
-      <div id="tab-logs" class="hidden">
-        <div class="card">
-          <h2>Attendance Logs <button class="btn btn-outline btn-sm" onclick="exportLogsCSV()">Export CSV</button></h2>
-          <div class="row">
-            <div><label>Filter Month</label><input type="month" id="logFilterMonth" onchange="renderLogs()" /></div>
-            <div><label>Filter Staff</label><select id="logFilterStaff" onchange="renderLogs()"></select></div>
-          </div>
-          <div id="logsList" style="margin-top:12px;"></div>
+      <div class="status-group">
+        <div id="liveClock" class="live-clock">Loading clock...</div>
+        <div class="sync-pill">
+          <span id="syncDot" class="dot"></span>
+          <span id="syncText">Connecting...</span>
         </div>
       </div>
+    </header>
 
-      <!-- Tab: Staff & Shifts -->
-      <div id="tab-staff" class="hidden">
-        <div class="card">
-          <h2>Add / Edit Staff</h2>
-          <input type="hidden" id="editStaffId" />
-          <div class="row">
-            <div><label>Full Name</label><input type="text" id="newStaffName" placeholder="e.g., Priya" /></div>
-            <div><label>Role</label><input type="text" id="newStaffRole" placeholder="e.g., Dental Assistant" /></div>
+    <main class="grid">
+      <section class="card">
+        <h2>Mark Staff Attendance</h2>
+        <form id="attendanceForm">
+          <div class="field">
+            <label for="staffName">Staff / Doctor Name</label>
+            <input id="staffName" type="text" required placeholder="e.g., Dr. S. K. Sreekanth" />
           </div>
-          <div class="row">
-            <div><label>4-Digit PIN</label><input type="text" id="newStaffPin" maxlength="4" placeholder="1111" /></div>
-            <div><label>Monthly Salary (₹)</label><input type="number" id="newStaffSalary" placeholder="15000" /></div>
+          <div class="field">
+            <label for="shiftType">Shift / Status</label>
+            <select id="shiftType">
+              <option value="Check-In (Morning)">Check-In (Morning)</option>
+              <option value="Check-In (Evening)">Check-In (Evening)</option>
+              <option value="Check-Out">Check-Out</option>
+              <option value="On Leave">On Leave</option>
+            </select>
           </div>
-          <div class="row">
-            <div><label>Shift Start (24h)</label><input type="time" id="newStaffStart" value="09:00" /></div>
-            <div><label>Shift End (24h)</label><input type="time" id="newStaffEnd" value="17:00" /></div>
+          <div class="field">
+            <label for="notes">Notes (Optional)</label>
+            <input id="notes" type="text" placeholder="Chair setup, camp duty, etc." />
           </div>
-          <button class="btn btn-gold" onclick="saveStaffMember()">Save Staff Member</button>
-        </div>
-        <div class="card">
-          <h2>Clinic Staff & Personal Links</h2>
-          <div id="staffManageList"></div>
-        </div>
-      </div>
+          <div class="actions">
+            <button type="submit" class="btn-gold">Save Attendance</button>
+            <button type="button" id="exportCsvBtn" class="btn-outline">Export CSV</button>
+          </div>
+        </form>
+      </section>
 
-      <!-- Tab: Approvals & Temp Staff -->
-      <div id="tab-approvals" class="hidden">
-        <div class="card">
-          <h2>Leave & Substitute Approvals</h2>
-          <div id="approvalsList"></div>
+      <section class="card">
+        <h2>Today's Attendance Log</h2>
+        <div id="logList" class="log-list">
+          <p class="brand-sub">No entries recorded yet.</p>
         </div>
-        <div class="card">
-          <h2>Temporary Staff Passes</h2>
-          <div id="tempStaffList"></div>
-        </div>
-      </div>
-
-      <!-- Tab: Salary -->
-      <div id="tab-salary" class="hidden">
-        <div class="card">
-          <h2>Monthly Salary & Deductions <button class="btn btn-outline btn-sm" onclick="exportPayrollCSV()">Export Payroll</button></h2>
-          <label>Payroll Month</label>
-          <input type="month" id="payrollMonth" onchange="renderSalary()" />
-          <div id="salarySummaryList" style="margin-top:12px;"></div>
-        </div>
-        <div class="card">
-          <h2>Temporary Staff Payouts</h2>
-          <div id="tempPayoutList"></div>
-        </div>
-      </div>
-
-      <!-- Tab: Settings -->
-      <div id="tab-settings" class="hidden">
-        <div class="card">
-          <h2>Clinic Rules, GPS & Auto Punch-Out</h2>
-          <div class="row">
-            <div><label>Late Grace Period (mins)</label><input type="number" id="setGrace" /></div>
-            <div><label>Consecutive Late Days = ½ Day</label><input type="number" id="setConsecDays" /></div>
-          </div>
-          <div class="row">
-            <div><label>Punch-In Early Buffer (mins)</label><input type="number" id="setEarlyBuffer" /></div>
-            <div><label>Auto Punch-Out Cushion (mins)</label><input type="number" id="setAutoOutBuffer" /></div>
-          </div>
-          <div class="row">
-            <div><label>Admin PIN</label><input type="text" id="setAdminPin" maxlength="6" /></div>
-            <div><label>Working Days / Month</label><input type="number" id="setWorkDays" /></div>
-          </div>
-
-          <h3>Clinic Location & GPS Geofencing</h3>
-          <label style="display:flex; align-items:center; gap:8px; color:#fff;">
-            <input type="checkbox" id="setGpsEnabled" style="width:auto;" /> Enable GPS Clinic Location Lock
-          </label>
-          <div class="row">
-            <div><label>Clinic Latitude</label><input type="number" step="any" id="setLat" /></div>
-            <div><label>Clinic Longitude</label><input type="number" step="any" id="setLng" /></div>
-          </div>
-          <label>Allowed Radius (meters)</label>
-          <input type="number" id="setRadius" />
-          <button class="btn btn-outline" onclick="useCurrentLocationAsClinic()">Use My Current Location as Clinic</button>
-          <button class="btn btn-gold" onclick="saveSettings()">Save All Settings</button>
-          <div id="settingsFeedback"></div>
-        </div>
-
-        <div class="card">
-          <h2>Quick Links & Maintenance</h2>
-          <div class="btn-group">
-            <button class="btn btn-outline btn-sm" onclick="copyText(location.origin + location.pathname + '?mode=admin', 'Admin link copied!')">Copy Admin Link</button>
-            <button class="btn btn-outline btn-sm" onclick="copyText(location.origin + location.pathname + '?mode=staff', 'Staff Kiosk link copied!')">Copy General Staff Link</button>
-            <button class="btn btn-red btn-sm" onclick="clearAllLogs()">Clear All Logs</button>
-          </div>
-        </div>
-      </div>
-    </div>
+      </section>
+    </main>
   </div>
 
-  <!-- Firebase Compat SDK (Ready for real-time sync once you add firebaseConfig below) -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-
   <script>
-    // =========================================================================
-    // 1. PASTE YOUR FIREBASE CONFIG HERE FOR LIVE CROSS-PHONE CLOUD SYNC
-    // =========================================================================
     const FIREBASE_CONFIG = {
-  apiKey: "AIzaSyB1S25rP5mHwRUMKwmwRq0MgNaN4h0CRZ0",
-  authDomain: "drsks-dentalclinic-attendance.firebaseapp.com",
-  projectId: "drsks-dentalclinic-attendance",
-  storageBucket: "drsks-dentalclinic-attendance.firebasestorage.app",
-  messagingSenderId: "473015683809",
-  appId: "1:473015683809:web:6c32aa33866f51fac0c5a0",
-  measurementId: "G-ZF4Z1DCL22"
-};
+      apiKey: "AIzaSyB1S25rP5mHwRUMKwmwRq0MgNaN4h0CRZ0",
+      authDomain: "drsks-dentalclinic-attendance.firebaseapp.com",
+      projectId: "drsks-dentalclinic-attendance",
+      storageBucket: "drsks-dentalclinic-attendance.firebasestorage.app",
+      messagingSenderId: "473015683809",
+      appId: "1:473015683809:web:6c32aa33866f51fac0c5a0",
+      measurementId: "G-ZF4Z1DCL22"
+    };
 
+    const STORAGE_KEY = "sks_attendance_records_v1";
+    let db = null;
+    let records = [];
 
-    // Register Service Worker for Android "Install App" (PWA)
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js').catch(() => {});
+    function updateClock() {
+      const now = new Date();
+      document.getElementById("liveClock").textContent = now.toLocaleString("en-IN", {
+        weekday: "short",
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
       });
     }
 
-    const DEFAULT_STATE = {
-      settings: {
+    function setSyncStatus(state, label) {
+      const dot = document.getElementById("syncDot");
+      const text = document.getElementById("syncText");
+      dot.className = "dot" + (state === "live" ? " live" : state === "error" ? " error" : "");
+      text.textContent = label;
+    }
+
+    function renderLogs() {
+      const container = document.getElementById("logList");
+      if (!records.length) {
+        container.innerHTML = '<p class="brand-sub">No entries recorded yet.</p>';
+        return;
+      }
+      container.innerHTML = records.map(item => `
+        <div class="log-item">
+          <div>
+            <div class="log-name">${escapeHtml(item.name)}</div>
+            <div class="log-meta">${escapeHtml(item.timestamp)}${item.notes ? " • " + escapeHtml(item.notes) : ""}</div>
+          </div>
+          <span class="badge">${escapeHtml(item.shift)}</span>
+        </div>
+      `).join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function loadLocal() {
+      try {
+        records = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      } catch (_) {
+        records = [];
+      }
+      renderLogs();
+    }
+
+    function initFirebase() {
+      try {
+        if (!window.firebase) throw new Error("Firebase SDK unavailable");
+        if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+        db = firebase.firestore();
+
+        db.collection("attendance")
+          .orderBy("createdAt", "desc")
+          .limit(50)
+          .onSnapshot(
+            snap => {
+              records = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+              renderLogs();
+              setSyncStatus("live", "Cloud Sync Live");
+            },
+            () => {
+              loadLocal();
+              setSyncStatus("error", "Firestore Rules / Offline");
+            }
+          );
+      } catch (_) {
+        loadLocal();
+        setSyncStatus("", "Local Mode");
+      }
+    }
+
+    document.getElementById("attendanceForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      const name = document.getElementById("staffName").value.trim();
+      const shift = document.getElementById("shiftType").value;
+      const notes = document.getElementById("notes").value.trim();
+      if (!name) return;
+
+      const entry = {
+        name,
+        shift,
+        notes,
+        timestamp: new Date().toLocaleString("en-IN"),
+        createdAt: Date.now()
+      };
+
+      records = [entry, ...records];
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+      renderLogs();
+
+      if (db) {
+        try {
+          await db.collection("attendance").add(entry);
+        } catch (_) {
+          setSyncStatus("error", "Saved Locally (Check Rules)");
+        }
+      }
+
+      document.getElementById("notes").value = "";
+    });
+
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      const rows = [["Name", "Shift", "Timestamp", "Notes"]];
+      records.forEach(r => rows.push([r.name, r.shift, r.timestamp, r.notes || ""]));
+      const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "sks-dental-attendance.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("sw.js").catch(() => {});
+      });
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+    loadLocal();
+    initFirebase();
+  </script>
+</body>
+</html>
