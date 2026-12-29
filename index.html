@@ -4,675 +4,1301 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0B1F3A" />
-  <title>Dr. S. K. Sreekanth Dental Clinic — Staff, Attendance &amp; Payroll</title>
+  <title>Dr. S. K. Sreekanth Dental Clinic — Staff Attendance & Payroll Portal</title>
 
-  <!-- WhatsApp / Open Graph Rich Preview (match filename to your uploaded file: og_preview.png or og-preview.png) -->
+  <!-- WhatsApp / Open Graph Rich Preview -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Dr. S. K. Sreekanth Dental Clinic" />
   <meta property="og:url" content="https://drsks-dentalclinic-attendance.vercel.app/" />
-  <meta property="og:title" content="Dr. S. K. Sreekanth Dental Clinic — Staff, Attendance &amp; Payroll" />
-  <meta property="og:description" content="Multidisciplinary &amp; Cosmetic Dentistry • Reg. 2908 • 123/94, Santhome High Rd, R.A. Puram, Chennai" />
-  <meta property="og:image" content="https://drsks-dentalclinic-attendance.vercel.app/logo.png" />
-  <meta property="og:image:secure_url" content="https://drsks-dentalclinic-attendance.vercel.app/logo.png" />
+  <meta property="og:title" content="Dr. S. K. Sreekanth Dental Clinic — Staff Attendance & Payroll" />
+  <meta property="og:description" content="Multidisciplinary & Cosmetic Dentistry • Reg. No. 2908 • 123/94, Santhome High Rd, R.A. Puram, Chennai" />
+  <meta property="og:image" content="https://drsks-dentalclinic-attendance.vercel.app/og-preview.png" />
+  <meta property="og:image:secure_url" content="https://drsks-dentalclinic-attendance.vercel.app/og-preview.png" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Dr. S. K. Sreekanth Dental Clinic — Staff, Attendance &amp; Payroll" />
-  <meta name="twitter:description" content="Multidisciplinary &amp; Cosmetic Dentistry • Reg. 2908 • R.A. Puram, Chennai" />
-  <meta name="twitter:image" content="https://drsks-dentalclinic-attendance.vercel.app/logo.png" />
+  <meta name="twitter:title" content="Dr. S. K. Sreekanth Dental Clinic — Staff Attendance & Payroll" />
+  <meta name="twitter:description" content="Multidisciplinary & Cosmetic Dentistry • Reg. No. 2908 • Santhome High Rd, R.A. Puram, Chennai" />
+  <meta name="twitter:image" content="https://drsks-dentalclinic-attendance.vercel.app/og-preview.png" />
 
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="logo.png" />
-  <link rel="apple-touch-icon" href="logo.png" />
+
   <style>
     :root {
       --navy: #0B1F3A;
-      --navy-mid: #163663;
-      --gold: #C59B27;
-      --gold-bright: #D4AF37;
-      --gold-tint: #FDF8E8;
-      --bg: #F4F7FB;
-      --surface: #FFFFFF;
-      --surface-soft: #F8FAFC;
-      --text: #0B1F3A;
-      --muted: #475569;
-      --line: #DCE3EE;
-      --green: #0F9D58;
-      --amber: #D97706;
-      --red: #DC2626;
+      --navy-light: #153159;
+      --gold: #D4AF37;
+      --gold-soft: #f5e9bf;
+      --bg: #f4f6fa;
+      --card: #ffffff;
+      --text: #162238;
+      --muted: #5a677d;
+      --border: #dde3ee;
+      --ok: #0e7c4c;
+      --ok-bg: #e7f6ee;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --err: #b91c1c;
+      --err-bg: #fee2e2;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(11, 31, 58, 0.08);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    * { box-sizing: border-box; }
     body {
-      background: linear-gradient(180deg, #EAF0F8 0%, var(--bg) 260px, #EEF2F7 100%);
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
       color: var(--text);
-      min-height: 100vh;
-      padding: 18px 14px 64px;
+      line-height: 1.45;
     }
-    .app-shell { max-width: 1180px; margin: 0 auto; }
 
-    .header {
-      background: var(--surface);
-      border: 1.5px solid var(--gold-bright);
-      border-top: 5px solid var(--navy);
-      border-radius: 18px;
-      padding: 18px 22px;
+    header {
+      background: linear-gradient(135deg, var(--navy), var(--navy-light));
+      color: #fff;
+      padding: 14px 20px;
+      border-bottom: 3px solid var(--gold);
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      box-shadow: 0 10px 28px rgba(11, 31, 58, 0.08);
+      gap: 12px;
+      flex-wrap: wrap;
     }
-    .brand { display: flex; align-items: center; gap: 16px; }
-    .logo-frame {
-      width: 72px; height: 72px; border-radius: 16px; background: #FFFFFF;
-      border: 2px solid var(--gold-bright); padding: 6px;
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-      box-shadow: 0 4px 12px rgba(11, 31, 58, 0.08);
-    }
-    .logo-frame img { width: 100%; height: 100%; object-fit: contain; }
-    .brand-title { font-size: clamp(1.15rem, 2.4vw, 1.6rem); font-weight: 800; color: var(--navy); }
-    .brand-sub { font-size: 0.88rem; color: var(--muted); margin-top: 4px; }
-
-    .status-group { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
-    .live-clock {
-      font-variant-numeric: tabular-nums; font-size: 0.88rem; font-weight: 700; color: var(--navy);
-      background: var(--gold-tint); border: 1px solid var(--gold-bright); padding: 6px 12px; border-radius: 999px;
-    }
-    .sync-pill {
-      display: inline-flex; align-items: center; gap: 8px; font-size: 0.82rem; font-weight: 700;
-      padding: 6px 12px; border-radius: 999px; background: var(--surface-soft); border: 1px solid var(--line); color: var(--navy);
-    }
-    .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--amber); }
-    .dot.live { background: var(--green); }
-    .dot.error { background: var(--red); }
-
-    .kpis {
-      margin-top: 14px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    .brand {
+      display: flex;
+      align-items: center;
       gap: 12px;
     }
-    .kpi {
-      background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--gold-bright);
-      border-radius: 14px; padding: 12px 16px; box-shadow: 0 4px 14px rgba(11, 31, 58, 0.04);
+    .brand img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      background: #fff;
+      object-fit: cover;
     }
-    .kpi-label { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
-    .kpi-val { font-size: 1.35rem; font-weight: 800; color: var(--navy); margin-top: 4px; }
-
-    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-    .tab-btn {
-      padding: 10px 16px; border-radius: 10px; border: 1px solid var(--line);
-      background: var(--surface); color: var(--navy); font-weight: 700; cursor: pointer;
+    .brand h1 {
+      margin: 0;
+      font-size: 1.12rem;
+      letter-spacing: 0.3px;
+      color: var(--gold);
     }
-    .tab-btn.active { background: var(--navy); color: #FFFFFF; border-color: var(--navy); }
+    .brand small {
+      display: block;
+      color: #dce6f5;
+      font-size: 0.78rem;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border: 1px solid rgba(212,175,55,0.45);
+    }
+    .badge.ok { background: var(--ok-bg); color: var(--ok); border-color: #b7e4cc; }
+    .badge.warn { background: var(--warn-bg); color: var(--warn); border-color: #fcd34d; }
+    .badge.err { background: var(--err-bg); color: var(--err); border-color: #fecaca; }
+    .badge.navy { background: #e8eef7; color: var(--navy); border-color: #c5d3e8; }
 
-    .panel { display: none; margin-top: 16px; }
-    .panel.active { display: block; }
+    nav.tabs {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      overflow-x: auto;
+      padding: 0 12px;
+      gap: 4px;
+    }
+    nav.tabs button {
+      border: none;
+      background: transparent;
+      padding: 13px 16px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      border-bottom: 3px solid transparent;
+    }
+    nav.tabs button.active {
+      color: var(--navy);
+      border-bottom-color: var(--gold);
+    }
 
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 16px; }
+    main {
+      max-width: 1180px;
+      margin: 18px auto 40px;
+      padding: 0 14px;
+    }
+
     .card {
-      background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px;
-      box-shadow: 0 6px 20px rgba(11, 31, 58, 0.05);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
     }
-    .card h2 { font-size: 1.06rem; color: var(--navy); margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid var(--gold-tint); }
-    .field { margin-bottom: 11px; }
-    label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
-    input, select {
-      width: 100%; padding: 9px 11px; border-radius: 10px;
-      border: 1px solid #CBD5E1; background: var(--surface-soft); color: var(--navy); font-size: 0.92rem;
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
     }
-    input:focus, select:focus { outline: 2px solid rgba(197, 155, 39, 0.45); border-color: var(--gold); background: #FFFFFF; }
-    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-    button { border: none; border-radius: 10px; padding: 9px 14px; font-weight: 700; cursor: pointer; font-size: 0.88rem; }
-    .btn-navy { background: var(--navy); color: #FFFFFF; }
-    .btn-gold { background: var(--gold-bright); color: var(--navy); }
-    .btn-outline { background: var(--surface-soft); color: var(--navy); border: 1px solid var(--line); }
-    .btn-danger { background: #FEF2F2; color: var(--red); border: 1px solid #FECACA; }
+    .card h3 {
+      margin: 14px 0 8px;
+      font-size: 0.94rem;
+      color: var(--navy-light);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+    }
+    label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: var(--text);
+      background: #fff;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--navy);
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.25);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--navy); color: #fff; }
+    .btn-primary:hover { background: var(--navy-light); }
+    .btn-gold { background: var(--gold); color: var(--navy); }
+    .btn-outline { background: #fff; color: var(--navy); border-color: #cbd5e1; }
+    .btn-danger { background: var(--err-bg); color: var(--err); border-color: #fecaca; }
+    .btn-wa { background: #1f8a4c; color: #fff; }
+    .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
 
     .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
-    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
-    th { background: var(--gold-tint); color: var(--navy); font-size: 0.79rem; font-weight: 800; }
-    .pill {
-      display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.75rem; font-weight: 700;
-      background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0;
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
     }
-    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-    .toolbar-left { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .muted { color: var(--muted); font-size: 0.82rem; }
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      background: #f1f5fb;
+      color: var(--navy);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .row-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .hidden { display: none !important; }
+    .note {
+      background: #f8fafd;
+      border-left: 4px solid var(--gold);
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    /* Payslip & Voucher View */
+    .slip-box {
+      max-width: 720px;
+      margin: 20px auto;
+      background: #fff;
+      border: 2px solid var(--navy);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .slip-head {
+      background: var(--navy);
+      color: #fff;
+      padding: 16px 20px;
+      border-bottom: 3px solid var(--gold);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .slip-body { padding: 18px 20px; }
+    .slip-kv {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 16px;
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+    }
+    canvas.sig-pad {
+      border: 2px dashed #94a3b8;
+      border-radius: 8px;
+      background: #fcfdff;
+      width: 100%;
+      height: 140px;
+      touch-action: none;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 31, 58, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 1000;
+    }
+    .modal {
+      background: #fff;
+      border-radius: 12px;
+      max-width: 560px;
+      width: 100%;
+      padding: 18px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+    }
+
+    @media print {
+      header, nav.tabs, .no-print { display: none !important; }
+      body { background: #fff; }
+      .slip-box { border: 1px solid #000; box-shadow: none; margin: 0; max-width: 100%; }
+    }
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <header class="header">
-      <div class="brand">
-        <div class="logo-frame">
-          <img src="logo.png" alt="Dr. S. K. Sreekanth Dental Clinic Logo" onerror="this.style.display='none'" />
-        </div>
-        <div>
-          <h1 class="brand-title">Dr. S. K. Sreekanth Dental Clinic</h1>
-          <p class="brand-sub">123/94, Santhome High Rd, Raja Annamalaipuram, Chennai - 600028 &bull; Reg. 2908 &bull; 9381993739</p>
-        </div>
-      </div>
-      <div class="status-group">
-        <div id="liveClock" class="live-clock">Loading clock...</div>
-        <div class="sync-pill">
-          <span id="syncDot" class="dot"></span>
-          <span id="syncText">Connecting...</span>
-        </div>
-      </div>
-    </header>
 
-    <section class="kpis" aria-label="Summary metrics">
-      <div class="kpi"><div class="kpi-label">Active Staff</div><div id="kpiStaff" class="kpi-val">0</div></div>
-      <div class="kpi"><div class="kpi-label">Present Today</div><div id="kpiPresent" class="kpi-val">0</div></div>
-      <div class="kpi"><div class="kpi-label">Monthly Base Payroll</div><div id="kpiGross" class="kpi-val">₹0</div></div>
-      <div class="kpi"><div class="kpi-label">Est. Net Payable</div><div id="kpiNet" class="kpi-val">₹0</div></div>
-    </section>
-
-    <nav class="tabs" aria-label="Sections">
-      <button class="tab-btn active" data-tab="attendanceTab">Attendance &amp; Punches</button>
-      <button class="tab-btn" data-tab="staffTab">Staff &amp; Salary Setup</button>
-      <button class="tab-btn" data-tab="payrollTab">Advances, PF/ESI &amp; Payslips</button>
-    </nav>
-
-    <!-- ATTENDANCE TAB -->
-    <section id="attendanceTab" class="panel active">
-      <div class="grid-2">
-        <div class="card">
-          <h2>Mark Attendance &amp; Shift Timings</h2>
-          <form id="attendanceForm">
-            <div class="field">
-              <label for="attStaffSelect">Staff Member</label>
-              <select id="attStaffSelect" required></select>
-            </div>
-            <div class="row-2">
-              <div class="field">
-                <label for="attDate">Date</label>
-                <input id="attDate" type="date" required />
-              </div>
-              <div class="field">
-                <label for="attStatus">Status</label>
-                <select id="attStatus">
-                  <option value="Present (Full Day)">Present (Full Day)</option>
-                  <option value="Morning Shift">Morning Shift</option>
-                  <option value="Evening Shift">Evening Shift</option>
-                  <option value="Half Day">Half Day</option>
-                  <option value="Paid Leave">Paid Leave</option>
-                  <option value="Unpaid Leave">Unpaid Leave</option>
-                </select>
-              </div>
-            </div>
-            <div class="row-2">
-              <div class="field">
-                <label for="attIn">Check-In Time</label>
-                <input id="attIn" type="time" value="09:30" />
-              </div>
-              <div class="field">
-                <label for="attOut">Check-Out Time</label>
-                <input id="attOut" type="time" value="20:30" />
-              </div>
-            </div>
-            <div class="field">
-              <label for="attNotes">Notes (Chair, Sterilization, Camp Duty)</label>
-              <input id="attNotes" type="text" placeholder="Optional remarks" />
-            </div>
-            <div class="actions">
-              <button type="submit" class="btn-navy">Save Attendance</button>
-              <button type="button" id="shareDayWa" class="btn-gold">WhatsApp Day Summary</button>
-              <button type="button" id="exportAttCsv" class="btn-outline">Export CSV</button>
-            </div>
-          </form>
-        </div>
-
-        <div class="card">
-          <div class="toolbar">
-            <h2 style="margin:0;border:none;padding:0;">Attendance Register</h2>
-            <div class="toolbar-left">
-              <input id="filterDate" type="date" style="width:auto;" />
-              <button type="button" id="clearFilterBtn" class="btn-outline">All Dates</button>
-            </div>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr><th>Date</th><th>Staff</th><th>In / Out</th><th>Hrs</th><th>Status</th><th></th></tr>
-              </thead>
-              <tbody id="attTableBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- STAFF & SALARY SETUP TAB -->
-    <section id="staffTab" class="panel">
-      <div class="grid-2">
-        <div class="card">
-          <h2>Add / Edit Staff &amp; Compensation</h2>
-          <form id="staffForm">
-            <input type="hidden" id="staffEditId" />
-            <div class="field">
-              <label for="staffName">Full Name</label>
-              <input id="staffName" type="text" required placeholder="e.g., Kavya (Dental Assistant)" />
-            </div>
-            <div class="row-2">
-              <div class="field">
-                <label for="staffRole">Role / Designation</label>
-                <input id="staffRole" type="text" required placeholder="Reception / Assistant / Hygienist" />
-              </div>
-              <div class="field">
-                <label for="staffPhone">Phone / WhatsApp</label>
-                <input id="staffPhone" type="tel" placeholder="10-digit mobile" />
-              </div>
-            </div>
-            <div class="row-3">
-              <div class="field">
-                <label for="staffSalary">Monthly Salary (₹)</label>
-                <input id="staffSalary" type="number" min="0" step="100" required placeholder="18000" />
-              </div>
-              <div class="field">
-                <label for="staffWorkingDays">Working Days</label>
-                <input id="staffWorkingDays" type="number" min="1" max="31" value="26" required />
-              </div>
-              <div class="field">
-                <label for="staffLeaveQuota">Paid Leaves / Yr</label>
-                <input id="staffLeaveQuota" type="number" min="0" max="60" value="12" />
-              </div>
-            </div>
-            <div class="row-3">
-              <div class="field">
-                <label for="staffPf">PF %</label>
-                <input id="staffPf" type="number" min="0" max="30" step="0.5" value="0" />
-              </div>
-              <div class="field">
-                <label for="staffEsi">ESI %</label>
-                <input id="staffEsi" type="number" min="0" max="10" step="0.25" value="0" />
-              </div>
-              <div class="field">
-                <label for="staffJoining">Joining Date</label>
-                <input id="staffJoining" type="date" />
-              </div>
-            </div>
-            <div class="actions">
-              <button type="submit" class="btn-navy">Save Staff Profile</button>
-              <button type="button" id="cancelStaffEdit" class="btn-outline">Clear</button>
-            </div>
-          </form>
-        </div>
-
-        <div class="card">
-          <h2>Clinic Staff Directory</h2>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr><th>Staff &amp; Role</th><th>Salary/Mo</th><th>PF/ESI</th><th>Actions</th></tr>
-              </thead>
-              <tbody id="staffTableBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PAYROLL & ADVANCES TAB -->
-    <section id="payrollTab" class="panel">
-      <div class="grid-2">
-        <div class="card">
-          <h2>Record Advance / Deduction</h2>
-          <form id="advanceForm">
-            <div class="field">
-              <label for="advStaffSelect">Staff Member</label>
-              <select id="advStaffSelect" required></select>
-            </div>
-            <div class="row-2">
-              <div class="field">
-                <label for="advMonth">Month</label>
-                <input id="advMonth" type="month" required />
-              </div>
-              <div class="field">
-                <label for="advAmount">Amount (₹)</label>
-                <input id="advAmount" type="number" min="1" required placeholder="2000" />
-              </div>
-            </div>
-            <div class="field">
-              <label for="advReason">Reason</label>
-              <input id="advReason" type="text" placeholder="Advance, uniform, TDS, etc." />
-            </div>
-            <div class="actions">
-              <button type="submit" class="btn-navy">Record Deduction</button>
-              <button type="button" id="exportPayrollCsv" class="btn-outline">Export Payroll CSV</button>
-            </div>
-          </form>
-        </div>
-
-        <div class="card">
-          <div class="toolbar">
-            <h2 style="margin:0;border:none;padding:0;">Monthly Salary Sheet</h2>
-            <input id="payrollMonth" type="month" style="width:auto;" />
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr><th>Staff</th><th>Days</th><th>PF+ESI</th><th>Advance</th><th>Net Pay</th><th>Slip</th></tr>
-              </thead>
-              <tbody id="payrollTableBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </section>
+<header id="appHeader">
+  <div class="brand">
+    <img src="logo.png" alt="Clinic Logo" onerror="this.style.display='none'" />
+    <div>
+      <h1>DR. S. K. SREEKANTH DENTAL CLINIC</h1>
+      <small>Reg. No. 2908 • 123/94, Santhome High Road, R.A. Puram, Chennai - 600028 • +91 9381993739</small>
+    </div>
   </div>
+  <div class="header-actions">
+    <span id="syncStatus" class="badge ok">Local Sync Active</span>
+    <button class="btn btn-gold btn-sm" onclick="openSettings()">Cloud Sync / Backup</button>
+  </div>
+</header>
 
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-  <script>
-    const FIREBASE_CONFIG = {
-      apiKey: "AIzaSyB1S25rP5mHwRUMKwmwRq0MgNaN4h0CRZ0",
-      authDomain: "drsks-dentalclinic-attendance.firebaseapp.com",
-      projectId: "drsks-dentalclinic-attendance",
-      storageBucket: "drsks-dentalclinic-attendance.firebasestorage.app",
-      messagingSenderId: "473015683809",
-      appId: "1:473015683809:web:6c32aa33866f51fac0c5a0",
-      measurementId: "G-ZF4Z1DCL22"
-    };
+<!-- ADMIN APP -->
+<div id="adminApp">
+  <nav class="tabs" id="tabNav">
+    <button class="active" data-tab="attendance">Attendance & Punches</button>
+    <button data-tab="staff">Staff & Shift Setup</button>
+    <button data-tab="camps">Sunday Camps</button>
+    <button data-tab="extra">Extra Work Pay</button>
+    <button data-tab="payroll">Payroll, Payslips & Vouchers</button>
+  </nav>
 
-    const KEYS = { staff: "sks_staff_v2", attendance: "sks_att_v2", advances: "sks_adv_v2" };
-    let db = null, staffList = [], attList = [], advList = [], activeDateFilter = "";
+  <main>
+    <!-- TAB 1: ATTENDANCE & SUNDAY ALLOCATION -->
+    <section id="tab-attendance" class="tab-panel">
+      <div class="card">
+        <h2>
+          <span>Daily Attendance & Shift Punctuality</span>
+          <div class="row-actions">
+            <input type="date" id="attDate" style="width:auto;" />
+            <span id="attDayBadge" class="badge navy"></span>
+          </div>
+        </h2>
+        <div class="note">
+          <strong>Clinic Rule:</strong> Monday–Saturday are always working days (including public/government holidays). Sundays are paid rest days—only staff allocated below for a <strong>Sunday Appointment</strong> appear for attendance on that Sunday (with no extra pay).
+        </div>
 
-    const todayStr = () => new Date().toISOString().slice(0, 10);
-    const monthStr = () => new Date().toISOString().slice(0, 7);
-    const inr = n => "₹" + Math.round(Number(n || 0)).toLocaleString("en-IN");
-    const esc = s => String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+        <div id="sundayRosterBox" class="hidden" style="background:#fef9e7;border:1px solid #f0d77b;border-radius:10px;padding:12px;margin-bottom:14px;">
+          <h3 style="margin-top:0;">Sunday Appointment Staff Allocation</h3>
+          <p style="margin:0 0 8px;font-size:0.82rem;color:var(--muted);">Select at least one staff member for appointment duty on this Sunday (no extra pay).</p>
+          <div id="sundayRosterChecks" class="row-actions" style="margin-bottom:8px;"></div>
+          <button class="btn btn-primary btn-sm" onclick="saveSundayRoster()">Save Sunday Allocation</button>
+        </div>
 
-    function calcHours(inT, outT) {
-      if (!inT || !outT) return "-";
-      const [ih, im] = inT.split(":").map(Number);
-      const [oh, om] = outT.split(":").map(Number);
-      const diff = (oh * 60 + om) - (ih * 60 + im);
-      return diff > 0 ? (diff / 60).toFixed(1) + "h" : "-";
-    }
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Staff</th>
+                <th>Assigned Shift</th>
+                <th>Status</th>
+                <th>Punch In</th>
+                <th>Punch Out</th>
+                <th>Punctuality</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="attTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
 
-    function setSync(state, label) {
-      document.getElementById("syncDot").className = "dot" + (state === "live" ? " live" : state === "error" ? " error" : "");
-      document.getElementById("syncText").textContent = label;
-    }
+    <!-- TAB 2: STAFF & SHIFT SETUP -->
+    <section id="tab-staff" class="tab-panel hidden">
+      <div class="card">
+        <h2 id="staffFormTitle">Add / Edit Staff & Individual Shift Timings</h2>
+        <input type="hidden" id="editStaffId" />
+        <div class="grid">
+          <div>
+            <label>Staff Name *</label>
+            <input type="text" id="stName" placeholder="e.g., Priya R" />
+          </div>
+          <div>
+            <label>Mobile Number (WhatsApp) *</label>
+            <input type="tel" id="stPhone" placeholder="e.g., 9876543210" />
+          </div>
+          <div>
+            <label>Designation</label>
+            <input type="text" id="stRole" placeholder="e.g., Dental Assistant / Reception" />
+          </div>
+          <div>
+            <label>Monthly Base Salary (₹) *</label>
+            <input type="number" id="stSalary" placeholder="e.g., 15000" min="0" />
+          </div>
+          <div>
+            <label>Shift Start Time *</label>
+            <input type="time" id="stStart" value="09:00" />
+          </div>
+          <div>
+            <label>Shift End Time *</label>
+            <input type="time" id="stEnd" value="13:00" />
+          </div>
+          <div>
+            <label>Staff Voucher PIN (4 digits)</label>
+            <input type="text" id="stPin" maxlength="6" placeholder="e.g., 1234" />
+          </div>
+        </div>
+        <div class="row-actions" style="margin-top:12px;">
+          <button class="btn btn-primary" onclick="saveStaff()">Save Staff</button>
+          <button class="btn btn-outline" onclick="resetStaffForm()">Clear</button>
+        </div>
+      </div>
 
-    function updateClock() {
-      document.getElementById("liveClock").textContent = new Date().toLocaleString("en-IN", {
-        weekday: "short", day: "2-digit", month: "short", year: "numeric",
-        hour: "2-digit", minute: "2-digit", second: "2-digit"
+      <div class="card">
+        <h2>Active Staff Directory</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Mobile</th>
+                <th>Designation</th>
+                <th>Shift Timing</th>
+                <th>Monthly Salary</th>
+                <th>PIN</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="staffTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SUNDAY CAMPS -->
+    <section id="tab-camps" class="tab-panel hidden">
+      <div class="card">
+        <h2>Create Sunday Dental Camp (Separate Payroll)</h2>
+        <div class="note">
+          Sunday camp duty is tracked and paid <strong>separately</strong> from the regular monthly salary.
+        </div>
+        <div class="grid">
+          <div>
+            <label>Camp Date (Sunday) *</label>
+            <input type="date" id="campDate" />
+          </div>
+          <div>
+            <label>Camp Name / Location *</label>
+            <input type="text" id="campTitle" placeholder="e.g., Oral Cancer Screening Camp" />
+          </div>
+          <div>
+            <label>Extra Pay Per Staff (₹) *</label>
+            <input type="number" id="campPay" placeholder="e.g., 500" min="0" />
+          </div>
+        </div>
+        <label style="margin-top:10px;">Select Attending Staff</label>
+        <div id="campStaffChecks" class="row-actions" style="margin-bottom:10px;"></div>
+        <button class="btn btn-primary" onclick="saveCamp()">Save Sunday Camp</button>
+      </div>
+
+      <div class="card">
+        <h2>Scheduled / Completed Camps & Camp Payroll</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Camp Name</th>
+                <th>Staff Allocated</th>
+                <th>Pay / Staff</th>
+                <th>Total Camp Payroll</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="campTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: EXTRA WORK PAY -->
+    <section id="tab-extra" class="tab-panel hidden">
+      <div class="card">
+        <h2>Log Extra Work & Additional Pay (Per Staff)</h2>
+        <div class="note">
+          Assign tasks such as <strong>bathroom & toilet cleaning</strong>, deep sterilization, or special clinic upkeep with separate additional pay per staff member.
+        </div>
+        <div class="grid">
+          <div>
+            <label>Date *</label>
+            <input type="date" id="exDate" />
+          </div>
+          <div>
+            <label>Staff Member *</label>
+            <select id="exStaff"></select>
+          </div>
+          <div>
+            <label>Task Description *</label>
+            <input type="text" id="exDesc" placeholder="e.g., Bathroom & Toilet Cleaning" />
+          </div>
+          <div>
+            <label>Additional Pay (₹) *</label>
+            <input type="number" id="exAmount" placeholder="e.g., 300" min="0" />
+          </div>
+        </div>
+        <div style="margin-top:12px;">
+          <button class="btn btn-primary" onclick="saveExtraWork()">Add Extra Work Pay</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Extra Work Log</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Staff</th>
+                <th>Task</th>
+                <th>Extra Pay</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="extraTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: PAYROLL, PAYSLIPS & STAFF VOUCHERS -->
+    <section id="tab-payroll" class="tab-panel hidden">
+      <div class="card">
+        <h2>
+          <span>Monthly Payroll (1st to Last Day • Disbursed ~10th of Next Month)</span>
+          <div class="row-actions">
+            <input type="month" id="payMonth" style="width:auto;" />
+            <button class="btn btn-primary btn-sm" onclick="renderPayroll()">Refresh</button>
+          </div>
+        </h2>
+        <div class="grid" style="margin-bottom:12px;">
+          <div>
+            <label>Disbursement Date (Default: 10th of Next Month)</label>
+            <input type="date" id="disbDate" />
+          </div>
+          <div style="display:flex;align-items:flex-end;">
+            <span id="monthDaysInfo" class="badge navy" style="padding:9px 12px;"></span>
+          </div>
+        </div>
+
+        <div class="note">
+          Salary is prorated across the exact number of calendar days in the month (<strong>28, 29, 30, or 31</strong>). Paid Sundays count as paid days. <strong>Sunday Camps</strong> and <strong>Extra Work</strong> are shown as separate additions. Click <strong>Send Slip</strong> to generate a unique WhatsApp link where staff can confirm & sign their Salary Acceptance Voucher.
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Staff</th>
+                <th>Base / Day</th>
+                <th>Paid Days (of M)</th>
+                <th>Base Earned</th>
+                <th>Camp Pay</th>
+                <th>Extra Work</th>
+                <th>Advance / Ded.</th>
+                <th>Net Payable</th>
+                <th>Voucher Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="payrollTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- STAFF PUBLIC PAYSLIP & ACCEPTANCE VOUCHER VIEW -->
+<div id="staffSlipView" class="hidden"></div>
+
+<!-- SETTINGS / CLOUD SYNC MODAL -->
+<div id="settingsModal" class="modal-backdrop hidden">
+  <div class="modal">
+    <h2 style="margin-top:0;color:var(--navy);">Cloud Sync & Data Backup</h2>
+    <p style="font-size:0.84rem;color:var(--muted);">
+      Data is automatically saved on this device. To sync staff voucher acceptances across devices in real time, optionally paste your Firebase Web App config JSON below.
+    </p>
+    <label>Firebase Config JSON (Optional)</label>
+    <textarea id="fbConfigInput" rows="6" placeholder='{"apiKey":"...","authDomain":"...","projectId":"..."}'></textarea>
+    <div class="row-actions" style="margin-top:12px;">
+      <button class="btn btn-primary" onclick="saveFirebaseConfig()">Save Config</button>
+      <button class="btn btn-outline" onclick="exportBackup()">Export JSON Backup</button>
+      <label class="btn btn-outline" style="margin:0;cursor:pointer;">
+        Import Backup <input type="file" accept=".json" style="display:none;" onchange="importBackup(event)" />
+      </label>
+      <button class="btn btn-danger" onclick="closeSettings()">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADVANCE / DEDUCTION MODAL -->
+<div id="dedModal" class="modal-backdrop hidden">
+  <div class="modal">
+    <h2 style="margin-top:0;color:var(--navy);">Edit Advances / Deductions</h2>
+    <input type="hidden" id="dedStaffId" />
+    <p id="dedTitle" style="font-weight:600;margin-top:0;"></p>
+    <label>Advance / PF / ESI / Other Deduction (₹)</label>
+    <input type="number" id="dedAmount" min="0" value="0" />
+    <label style="margin-top:8px;">Notes</label>
+    <input type="text" id="dedNotes" placeholder="e.g., Mid-month salary advance" />
+    <div class="row-actions" style="margin-top:12px;">
+      <button class="btn btn-primary" onclick="saveDeduction()">Save Deduction</button>
+      <button class="btn btn-outline" onclick="document.getElementById('dedModal').classList.add('hidden')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const STORE_KEY = 'sks_clinic_attendance_v2';
+  const FB_KEY = 'sks_firebase_cfg_v1';
+
+  const defaultState = {
+    staff: [
+      { id: 's1', name: 'Staff 1', phone: '9876543210', role: 'Dental Assistant', salary: 15000, shiftStart: '09:00', shiftEnd: '13:00', pin: '1234' },
+      { id: 's2', name: 'Staff 2', phone: '9876543211', role: 'Receptionist', salary: 14000, shiftStart: '12:00', shiftEnd: '17:00', pin: '1234' },
+      { id: 's3', name: 'Staff 3', phone: '9876543212', role: 'Evening Assistant', salary: 16000, shiftStart: '16:00', shiftEnd: '21:00', pin: '1234' }
+    ],
+    attendance: {}, // { 'YYYY-MM-DD': { staffId: { status:'P'|'A'|'H', in:'09:00', out:'13:00' } } }
+    sundayRosters: {}, // { 'YYYY-MM-DD': ['s1','s2'] }
+    camps: [], // { id, date, title, payPerStaff, staffIds:[] }
+    extraWork: [], // { id, date, staffId, desc, amount }
+    deductions: {}, // { 'YYYY-MM': { staffId: { amount, notes } } }
+    vouchers: {} // { slipId: { month, staffId, net, disbDate, status, acceptedAt, signedName, signatureData } }
+  };
+
+  let state = loadState();
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORE_KEY);
+      if (raw) return { ...defaultState, ...JSON.parse(raw) };
+    } catch (e) {}
+    return JSON.parse(JSON.stringify(defaultState));
+  }
+
+  function saveState() {
+    localStorage.setItem(STORE_KEY, JSON.stringify(state));
+  }
+
+  function todayStr() {
+    const d = new Date();
+    return d.toISOString().slice(0, 10);
+  }
+  function currentMonthStr() {
+    return todayStr().slice(0, 7);
+  }
+  function daysInMonth(ym) {
+    const [y, m] = ym.split('-').map(Number);
+    return new Date(y, m, 0).getDate();
+  }
+  function defaultDisbursementDate(ym) {
+    const [y, m] = ym.split('-').map(Number);
+    const nextY = m === 12 ? y + 1 : y;
+    const nextM = m === 12 ? 1 : m + 1;
+    return `${nextY}-${String(nextM).padStart(2, '0')}-10`;
+  }
+  function isSunday(dateStr) {
+    const [y, m, d] = dateStr.split('-').map(Number);
+    return new Date(y, m - 1, d).getDay() === 0;
+  }
+  function formatTime12(hhmm) {
+    if (!hhmm) return '--';
+    const [h, m] = hhmm.split(':').map(Number);
+    const ampm = h >= 12 ? 'PM' : 'AM';
+    const h12 = h % 12 || 12;
+    return `${String(h12).padStart(2, '0')}:${String(m).padStart(2, '0')} ${ampm}`;
+  }
+  function toMinutes(hhmm) {
+    if (!hhmm) return null;
+    const [h, m] = hhmm.split(':').map(Number);
+    return h * 60 + m;
+  }
+  function money(n) {
+    return '₹' + Number(n || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 });
+  }
+  function makeSlipId(ym, staffId) {
+    return `${ym}_${staffId}`;
+  }
+
+  // ---------- CHECK IF OPENED AS STAFF PAYSLIP LINK ----------
+  const params = new URLSearchParams(window.location.search);
+  const slipParam = params.get('slip');
+  const payloadParam = params.get('data');
+
+  if (slipParam) {
+    document.getElementById('adminApp').classList.add('hidden');
+    document.getElementById('staffSlipView').classList.remove('hidden');
+    renderStaffSlipView(slipParam, payloadParam);
+  } else {
+    initAdmin();
+  }
+
+  // ---------- ADMIN INIT ----------
+  function initAdmin() {
+    document.getElementById('attDate').value = todayStr();
+    document.getElementById('campDate').value = todayStr();
+    document.getElementById('exDate').value = todayStr();
+    document.getElementById('payMonth').value = currentMonthStr();
+    document.getElementById('disbDate').value = defaultDisbursementDate(currentMonthStr());
+
+    document.querySelectorAll('#tabNav button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#tabNav button').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.remove('hidden');
+        if (btn.dataset.tab === 'attendance') renderAttendance();
+        if (btn.dataset.tab === 'staff') renderStaff();
+        if (btn.dataset.tab === 'camps') renderCamps();
+        if (btn.dataset.tab === 'extra') renderExtra();
+        if (btn.dataset.tab === 'payroll') renderPayroll();
       });
+    });
+
+    document.getElementById('attDate').addEventListener('change', renderAttendance);
+    document.getElementById('payMonth').addEventListener('change', () => {
+      document.getElementById('disbDate').value = defaultDisbursementDate(document.getElementById('payMonth').value);
+      renderPayroll();
+    });
+
+    renderAttendance();
+    renderStaff();
+    renderCamps();
+    renderExtra();
+    renderPayroll();
+  }
+
+  // ---------- TAB 1: ATTENDANCE ----------
+  function renderAttendance() {
+    const date = document.getElementById('attDate').value || todayStr();
+    const sun = isSunday(date);
+    const badge = document.getElementById('attDayBadge');
+    badge.textContent = sun ? 'Sunday (Paid Rest / Appt Only)' : 'Working Day (Mon–Sat)';
+    badge.className = 'badge ' + (sun ? 'warn' : 'navy');
+
+    const rosterBox = document.getElementById('sundayRosterBox');
+    const rosterChecks = document.getElementById('sundayRosterChecks');
+    const allocated = state.sundayRosters[date] || [];
+
+    if (sun) {
+      rosterBox.classList.remove('hidden');
+      rosterChecks.innerHTML = state.staff.map(s => `
+        <label style="display:inline-flex;align-items:center;gap:6px;background:#fff;padding:6px 10px;border:1px solid #e2e8f0;border-radius:8px;margin:0;cursor:pointer;">
+          <input type="checkbox" style="width:auto;" value="${s.id}" ${allocated.includes(s.id) ? 'checked' : ''} />
+          ${s.name}
+        </label>
+      `).join('');
+    } else {
+      rosterBox.classList.add('hidden');
     }
 
-    function saveLocal() {
-      localStorage.setItem(KEYS.staff, JSON.stringify(staffList));
-      localStorage.setItem(KEYS.attendance, JSON.stringify(attList));
-      localStorage.setItem(KEYS.advances, JSON.stringify(advList));
+    const dayRec = state.attendance[date] || {};
+    const list = sun ? state.staff.filter(s => allocated.includes(s.id)) : state.staff;
+    const tbody = document.getElementById('attTableBody');
+
+    if (list.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:18px;">
+        ${sun ? 'No staff allocated for Sunday appointments on this date. Select staff above to open attendance.' : 'No staff added yet. Go to Staff & Shift Setup.'}
+      </td></tr>`;
+      return;
     }
 
-    function loadLocal() {
-      try {
-        staffList = JSON.parse(localStorage.getItem(KEYS.staff) || "[]");
-        attList = JSON.parse(localStorage.getItem(KEYS.attendance) || "[]");
-        advList = JSON.parse(localStorage.getItem(KEYS.advances) || "[]");
-      } catch (_) {}
-      renderAll();
-    }
-
-    function computePayrollRows(month) {
-      return staffList.map(s => {
-        const base = Number(s.salary || 0);
-        const workDays = Math.max(1, Number(s.workingDays || 26));
-        let units = 0, paidLeaves = 0;
-        attList.forEach(a => {
-          if (a.staffId !== s.id || !(a.date || "").startsWith(month)) return;
-          if (a.status === "Present (Full Day)" || a.status === "Morning Shift" || a.status === "Evening Shift") units += 1;
-          else if (a.status === "Paid Leave") { units += 1; paidLeaves += 1; }
-          else if (a.status === "Half Day") units += 0.5;
-        });
-        const earned = units > 0 ? (units / workDays) * base : base;
-        const pfAmt = earned * (Number(s.pf || 0) / 100);
-        const esiAmt = earned * (Number(s.esi || 0) / 100);
-        const adv = advList.filter(x => x.staffId === s.id && x.month === month).reduce((sum, x) => sum + Number(x.amount || 0), 0);
-        const netPay = Math.max(0, earned - pfAmt - esiAmt - adv);
-        return { staff: s, base, units, paidLeaves, pfEsi: pfAmt + esiAmt, adv, netPay };
-      });
-    }
-
-    function renderKpis() {
-      const today = todayStr();
-      const month = document.getElementById("payrollMonth").value || monthStr();
-      const presentToday = new Set(attList.filter(a => a.date === today && a.status !== "Unpaid Leave").map(a => a.staffId)).size;
-      const rows = computePayrollRows(month);
-      document.getElementById("kpiStaff").textContent = staffList.length;
-      document.getElementById("kpiPresent").textContent = presentToday;
-      document.getElementById("kpiGross").textContent = inr(rows.reduce((sum, r) => sum + r.base, 0));
-      document.getElementById("kpiNet").textContent = inr(rows.reduce((sum, r) => sum + r.netPay, 0));
-    }
-
-    function renderAll() {
-      const opts = staffList.length
-        ? staffList.map(s => `<option value="${esc(s.id)}">${esc(s.name)} (${esc(s.role)})</option>`).join("")
-        : `<option value="">Add staff in "Staff & Salary Setup" first</option>`;
-      document.getElementById("attStaffSelect").innerHTML = opts;
-      document.getElementById("advStaffSelect").innerHTML = opts;
-
-      document.getElementById("staffTableBody").innerHTML = staffList.length ? staffList.map(s => `
+    tbody.innerHTML = list.map(s => {
+      const rec = dayRec[s.id] || { status: '', in: '', out: '' };
+      const punc = calcPunctuality(s, rec);
+      return `
         <tr>
-          <td><strong>${esc(s.name)}</strong><br><span class="muted">${esc(s.role)}${s.phone ? " • " + esc(s.phone) : ""}</span></td>
-          <td>${inr(s.salary)}<br><span class="muted">${s.workingDays || 26}d • ${s.leaveQuota || 12}L/yr</span></td>
-          <td>PF ${s.pf || 0}%<br><span class="muted">ESI ${s.esi || 0}%</span></td>
+          <td><strong>${s.name}</strong><br><small style="color:var(--muted);">${s.role || ''}</small></td>
+          <td>${formatTime12(s.shiftStart)} – ${formatTime12(s.shiftEnd)}</td>
           <td>
-            <button class="btn-outline" onclick="editStaff('${esc(s.id)}')">Edit</button>
-            <button class="btn-danger" onclick="deleteStaff('${esc(s.id)}')">Del</button>
+            <select onchange="updateAtt('${date}','${s.id}','status',this.value)" style="width:auto;">
+              <option value="" ${rec.status === '' ? 'selected' : ''}>--</option>
+              <option value="P" ${rec.status === 'P' ? 'selected' : ''}>Present</option>
+              <option value="A" ${rec.status === 'A' ? 'selected' : ''}>Absent</option>
+            </select>
+          </td>
+          <td><input type="time" value="${rec.in || ''}" onchange="updateAtt('${date}','${s.id}','in',this.value)" style="width:125px;" /></td>
+          <td><input type="time" value="${rec.out || ''}" onchange="updateAtt('${date}','${s.id}','out',this.value)" style="width:125px;" /></td>
+          <td>${punc}</td>
+          <td class="row-actions">
+            <button class="btn btn-primary btn-sm" onclick="quickPunch('${date}','${s.id}','in')">Punch In</button>
+            <button class="btn btn-outline btn-sm" onclick="quickPunch('${date}','${s.id}','out')">Punch Out</button>
           </td>
         </tr>
-      `).join("") : `<tr><td colspan="4" class="muted">No staff added yet.</td></tr>`;
+      `;
+    }).join('');
+  }
 
-      const rows = activeDateFilter ? attList.filter(r => r.date === activeDateFilter) : attList;
-      document.getElementById("attTableBody").innerHTML = rows.length ? rows.slice(0, 100).map(r => `
+  function calcPunctuality(staff, rec) {
+    if (!rec.in && !rec.out) return '<span class="badge navy">Not Punched</span>';
+    const tags = [];
+    if (rec.in && staff.shiftStart) {
+      const diff = toMinutes(rec.in) - toMinutes(staff.shiftStart);
+      if (diff > 5) tags.push(`<span class="badge err">Late ${diff}m</span>`);
+      else tags.push(`<span class="badge ok">On Time</span>`);
+    }
+    if (rec.out && staff.shiftEnd) {
+      const diff = toMinutes(staff.shiftEnd) - toMinutes(rec.out);
+      if (diff > 5) tags.push(`<span class="badge warn">Early Out ${diff}m</span>`);
+    }
+    return tags.join(' ');
+  }
+
+  function saveSundayRoster() {
+    const date = document.getElementById('attDate').value;
+    const checked = Array.from(document.querySelectorAll('#sundayRosterChecks input:checked')).map(c => c.value);
+    state.sundayRosters[date] = checked;
+    saveState();
+    renderAttendance();
+  }
+
+  function updateAtt(date, staffId, field, value) {
+    if (!state.attendance[date]) state.attendance[date] = {};
+    if (!state.attendance[date][staffId]) state.attendance[date][staffId] = { status: 'P', in: '', out: '' };
+    state.attendance[date][staffId][field] = value;
+    if ((field === 'in' || field === 'out') && value) {
+      state.attendance[date][staffId].status = 'P';
+    }
+    saveState();
+    renderAttendance();
+  }
+
+  function quickPunch(date, staffId, type) {
+    const now = new Date();
+    const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+    updateAtt(date, staffId, type, hhmm);
+  }
+
+  // ---------- TAB 2: STAFF & SHIFT SETUP ----------
+  function renderStaff() {
+    const tbody = document.getElementById('staffTableBody');
+    tbody.innerHTML = state.staff.map(s => `
+      <tr>
+        <td><strong>${s.name}</strong></td>
+        <td>${s.phone}</td>
+        <td>${s.role || '-'}</td>
+        <td>${formatTime12(s.shiftStart)} – ${formatTime12(s.shiftEnd)}</td>
+        <td>${money(s.salary)}</td>
+        <td>${s.pin || '1234'}</td>
+        <td class="row-actions">
+          <button class="btn btn-outline btn-sm" onclick="editStaff('${s.id}')">Edit</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteStaff('${s.id}')">Delete</button>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  function saveStaff() {
+    const id = document.getElementById('editStaffId').value || 's_' + Date.now();
+    const name = document.getElementById('stName').value.trim();
+    const phone = document.getElementById('stPhone').value.trim();
+    const role = document.getElementById('stRole').value.trim();
+    const salary = Number(document.getElementById('stSalary').value || 0);
+    const shiftStart = document.getElementById('stStart').value || '09:00';
+    const shiftEnd = document.getElementById('stEnd').value || '13:00';
+    const pin = document.getElementById('stPin').value.trim() || '1234';
+
+    if (!name || !phone || salary <= 0) {
+      alert('Please enter Staff Name, Mobile Number, and Monthly Base Salary.');
+      return;
+    }
+
+    const idx = state.staff.findIndex(s => s.id === id);
+    const obj = { id, name, phone, role, salary, shiftStart, shiftEnd, pin };
+    if (idx >= 0) state.staff[idx] = obj;
+    else state.staff.push(obj);
+
+    saveState();
+    resetStaffForm();
+    renderStaff();
+    renderCamps();
+    renderExtra();
+  }
+
+  function editStaff(id) {
+    const s = state.staff.find(x => x.id === id);
+    if (!s) return;
+    document.getElementById('editStaffId').value = s.id;
+    document.getElementById('stName').value = s.name;
+    document.getElementById('stPhone').value = s.phone;
+    document.getElementById('stRole').value = s.role || '';
+    document.getElementById('stSalary').value = s.salary;
+    document.getElementById('stStart').value = s.shiftStart;
+    document.getElementById('stEnd').value = s.shiftEnd;
+    document.getElementById('stPin').value = s.pin || '1234';
+  }
+
+  function deleteStaff(id) {
+    if (!confirm('Remove this staff member?')) return;
+    state.staff = state.staff.filter(s => s.id !== id);
+    saveState();
+    renderStaff();
+  }
+
+  function resetStaffForm() {
+    document.getElementById('editStaffId').value = '';
+    document.getElementById('stName').value = '';
+    document.getElementById('stPhone').value = '';
+    document.getElementById('stRole').value = '';
+    document.getElementById('stSalary').value = '';
+    document.getElementById('stStart').value = '09:00';
+    document.getElementById('stEnd').value = '13:00';
+    document.getElementById('stPin').value = '';
+  }
+
+  // ---------- TAB 3: SUNDAY CAMPS ----------
+  function renderCamps() {
+    document.getElementById('campStaffChecks').innerHTML = state.staff.map(s => `
+      <label style="display:inline-flex;align-items:center;gap:6px;background:#f8fafc;padding:6px 10px;border:1px solid #cbd5e1;border-radius:8px;margin:0;cursor:pointer;">
+        <input type="checkbox" style="width:auto;" value="${s.id}" checked />
+        ${s.name}
+      </label>
+    `).join('');
+
+    const tbody = document.getElementById('campTableBody');
+    if (state.camps.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:16px;">No Sunday camps added yet.</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = state.camps.map(c => {
+      const names = c.staffIds.map(id => state.staff.find(s => s.id === id)?.name || id).join(', ');
+      return `
         <tr>
-          <td>${esc(r.date)}</td>
-          <td><strong>${esc(r.staffName)}</strong><br><span class="muted">${esc(r.notes || "")}</span></td>
-          <td>${esc(r.inTime || "--:--")}–${esc(r.outTime || "--:--")}</td>
-          <td>${esc(r.hours || "-")}</td>
-          <td><span class="pill">${esc(r.status)}</span></td>
-          <td><button class="btn-danger" onclick="deleteAtt('${esc(r.id)}')">×</button></td>
+          <td>${c.date}</td>
+          <td><strong>${c.title}</strong></td>
+          <td>${names}</td>
+          <td>${money(c.payPerStaff)}</td>
+          <td><strong>${money(c.payPerStaff * c.staffIds.length)}</strong></td>
+          <td><button class="btn btn-danger btn-sm" onclick="deleteCamp('${c.id}')">Delete</button></td>
         </tr>
-      `).join("") : `<tr><td colspan="6" class="muted">No attendance records for this filter.</td></tr>`;
+      `;
+    }).join('');
+  }
 
-      const month = document.getElementById("payrollMonth").value || monthStr();
-      const pRows = computePayrollRows(month);
-      document.getElementById("payrollTableBody").innerHTML = pRows.length ? pRows.map(r => `
+  function saveCamp() {
+    const date = document.getElementById('campDate').value;
+    const title = document.getElementById('campTitle').value.trim();
+    const payPerStaff = Number(document.getElementById('campPay').value || 0);
+    const staffIds = Array.from(document.querySelectorAll('#campStaffChecks input:checked')).map(c => c.value);
+    if (!date || !title || payPerStaff <= 0 || staffIds.length === 0) {
+      alert('Please fill Camp Date, Name, Extra Pay, and select at least one staff member.');
+      return;
+    }
+    state.camps.unshift({ id: 'c_' + Date.now(), date, title, payPerStaff, staffIds });
+    saveState();
+    document.getElementById('campTitle').value = '';
+    document.getElementById('campPay').value = '';
+    renderCamps();
+  }
+
+  function deleteCamp(id) {
+    state.camps = state.camps.filter(c => c.id !== id);
+    saveState();
+    renderCamps();
+  }
+
+  // ---------- TAB 4: EXTRA WORK PAY ----------
+  function renderExtra() {
+    document.getElementById('exStaff').innerHTML = state.staff.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+    const tbody = document.getElementById('extraTableBody');
+    if (state.extraWork.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:16px;">No extra work entries logged yet.</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = state.extraWork.map(e => {
+      const sName = state.staff.find(s => s.id === e.staffId)?.name || e.staffId;
+      return `
         <tr>
-          <td><strong>${esc(r.staff.name)}</strong><br><span class="muted">Base ${inr(r.base)}</span></td>
-          <td>${r.units}d</td>
-          <td>${inr(r.pfEsi)}</td>
-          <td>${inr(r.adv)}</td>
-          <td><strong>${inr(r.netPay)}</strong></td>
-          <td><button class="btn-outline" onclick="shareSlip('${esc(r.staff.id)}','${esc(month)}')">WA</button></td>
+          <td>${e.date}</td>
+          <td><strong>${sName}</strong></td>
+          <td>${e.desc}</td>
+          <td><strong>${money(e.amount)}</strong></td>
+          <td><button class="btn btn-danger btn-sm" onclick="deleteExtra('${e.id}')">Delete</button></td>
         </tr>
-      `).join("") : `<tr><td colspan="6" class="muted">Add staff to compute payroll.</td></tr>`;
+      `;
+    }).join('');
+  }
 
-      renderKpis();
+  function saveExtraWork() {
+    const date = document.getElementById('exDate').value;
+    const staffId = document.getElementById('exStaff').value;
+    const desc = document.getElementById('exDesc').value.trim();
+    const amount = Number(document.getElementById('exAmount').value || 0);
+    if (!date || !staffId || !desc || amount <= 0) {
+      alert('Please complete all extra work fields.');
+      return;
+    }
+    state.extraWork.unshift({ id: 'e_' + Date.now(), date, staffId, desc, amount });
+    saveState();
+    document.getElementById('exDesc').value = '';
+    document.getElementById('exAmount').value = '';
+    renderExtra();
+  }
+
+  function deleteExtra(id) {
+    state.extraWork = state.extraWork.filter(e => e.id !== id);
+    saveState();
+    renderExtra();
+  }
+
+  // ---------- TAB 5: PAYROLL & PAYSLIPS ----------
+  function calcStaffMonth(ym, staff) {
+    const totalDays = daysInMonth(ym);
+    const perDay = staff.salary / totalDays;
+    let absentDays = 0;
+    let sundaysCount = 0;
+    let sunApptCount = 0;
+    let lateCount = 0;
+
+    for (let d = 1; d <= totalDays; d++) {
+      const dateStr = `${ym}-${String(d).padStart(2, '0')}`;
+      const rec = state.attendance[dateStr]?.[staff.id];
+      if (isSunday(dateStr)) {
+        sundaysCount++;
+        if ((state.sundayRosters[dateStr] || []).includes(staff.id)) sunApptCount++;
+      } else {
+        if (rec?.status === 'A') absentDays++;
+      }
+      if (rec?.in && staff.shiftStart && (toMinutes(rec.in) - toMinutes(staff.shiftStart)) > 5) {
+        lateCount++;
+      }
     }
 
-    async function upsertDoc(col, obj) {
-      if (db) { try { await db.collection(col).doc(obj.id).set(obj); } catch (_) { setSync("error", "Saved Locally (Check Rules)"); } }
-    }
-    async function removeDoc(col, id) {
-      if (db) { try { await db.collection(col).doc(id).delete(); } catch (_) { setSync("error", "Deleted Locally (Check Rules)"); } }
-    }
+    const paidDays = totalDays - absentDays;
+    const baseEarned = Math.round(paidDays * perDay);
 
-    window.editStaff = id => {
-      const s = staffList.find(x => x.id === id);
-      if (!s) return;
-      document.getElementById("staffEditId").value = s.id;
-      document.getElementById("staffName").value = s.name;
-      document.getElementById("staffRole").value = s.role;
-      document.getElementById("staffPhone").value = s.phone || "";
-      document.getElementById("staffSalary").value = s.salary || 0;
-      document.getElementById("staffWorkingDays").value = s.workingDays || 26;
-      document.getElementById("staffLeaveQuota").value = s.leaveQuota || 12;
-      document.getElementById("staffPf").value = s.pf || 0;
-      document.getElementById("staffEsi").value = s.esi || 0;
-      document.getElementById("staffJoining").value = s.joining || "";
-      document.querySelector('[data-tab="staffTab"]').click();
+    const campItems = state.camps.filter(c => c.date.startsWith(ym) && c.staffIds.includes(staff.id));
+    const campPay = campItems.reduce((sum, c) => sum + Number(c.payPerStaff || 0), 0);
+
+    const extraItems = state.extraWork.filter(e => e.date.startsWith(ym) && e.staffId === staff.id);
+    const extraPay = extraItems.reduce((sum, e) => sum + Number(e.amount || 0), 0);
+
+    const dedObj = state.deductions[ym]?.[staff.id] || { amount: 0, notes: '' };
+    const deduction = Number(dedObj.amount || 0);
+    const net = Math.max(0, baseEarned + campPay + extraPay - deduction);
+
+    return { totalDays, perDay, paidDays, absentDays, sundaysCount, sunApptCount, lateCount, baseEarned, campPay, campItems, extraPay, extraItems, deduction, dedNotes: dedObj.notes, net };
+  }
+
+  function renderPayroll() {
+    const ym = document.getElementById('payMonth').value || currentMonthStr();
+    const totalDays = daysInMonth(ym);
+    document.getElementById('monthDaysInfo').textContent = `${ym} has ${totalDays} calendar days`;
+
+    const tbody = document.getElementById('payrollTableBody');
+    tbody.innerHTML = state.staff.map(s => {
+      const calc = calcStaffMonth(ym, s);
+      const slipId = makeSlipId(ym, s.id);
+      const v = state.vouchers[slipId];
+      const statusBadge = v?.status === 'accepted'
+        ? `<span class="badge ok">Accepted (${v.signedName})</span>`
+        : `<span class="badge warn">Pending Voucher</span>`;
+
+      return `
+        <tr>
+          <td><strong>${s.name}</strong><br><small style="color:var(--muted);">Late: ${calc.lateCount} • Sun Appts: ${calc.sunApptCount}</small></td>
+          <td>${money(calc.perDay.toFixed(0))}</td>
+          <td>${calc.paidDays} / ${calc.totalDays}</td>
+          <td>${money(calc.baseEarned)}</td>
+          <td>${money(calc.campPay)}</td>
+          <td>${money(calc.extraPay)}</td>
+          <td>${money(calc.deduction)}</td>
+          <td><strong>${money(calc.net)}</strong></td>
+          <td>${statusBadge}</td>
+          <td class="row-actions">
+            <button class="btn btn-outline btn-sm" onclick="openDedModal('${ym}','${s.id}','${s.name}')">Ded.</button>
+            <button class="btn btn-wa btn-sm" onclick="sendSlipWhatsApp('${ym}','${s.id}')">Send Slip</button>
+          </td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  function openDedModal(ym, staffId, name) {
+    document.getElementById('dedStaffId').value = staffId;
+    document.getElementById('dedTitle').textContent = `${name} — ${ym}`;
+    const cur = state.deductions[ym]?.[staffId] || { amount: 0, notes: '' };
+    document.getElementById('dedAmount').value = cur.amount;
+    document.getElementById('dedNotes').value = cur.notes || '';
+    document.getElementById('dedModal').classList.remove('hidden');
+  }
+
+  function saveDeduction() {
+    const ym = document.getElementById('payMonth').value;
+    const staffId = document.getElementById('dedStaffId').value;
+    if (!state.deductions[ym]) state.deductions[ym] = {};
+    state.deductions[ym][staffId] = {
+      amount: Number(document.getElementById('dedAmount').value || 0),
+      notes: document.getElementById('dedNotes').value.trim()
     };
+    saveState();
+    document.getElementById('dedModal').classList.add('hidden');
+    renderPayroll();
+  }
 
-    window.deleteStaff = async id => {
-      staffList = staffList.filter(x => x.id !== id);
-      saveLocal(); renderAll(); await removeDoc("staff", id);
+  function sendSlipWhatsApp(ym, staffId) {
+    const s = state.staff.find(x => x.id === staffId);
+    if (!s) return;
+    const calc = calcStaffMonth(ym, s);
+    const disbDate = document.getElementById('disbDate').value || defaultDisbursementDate(ym);
+    const slipId = makeSlipId(ym, s.id);
+
+    const payload = {
+      n: s.name, r: s.role, m: ym, d: disbDate, td: calc.totalDays, pd: calc.paidDays,
+      ab: calc.absentDays, sa: calc.sunApptCount, lt: calc.lateCount,
+      be: calc.baseEarned, cp: calc.campPay, ex: calc.extraPay, dd: calc.deduction, net: calc.net, pin: s.pin || '1234'
     };
+    const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+    const link = `${location.origin}${location.pathname}?slip=${encodeURIComponent(slipId)}&data=${encodeURIComponent(encoded)}`;
 
-    window.deleteAtt = async id => {
-      attList = attList.filter(x => x.id !== id);
-      saveLocal(); renderAll(); await removeDoc("attendance", id);
-    };
+    const msg =
+      `Dr. S. K. Sreekanth Dental Clinic (Reg. 2908)\n` +
+      `Monthly Attendance & Salary Slip — ${ym}\n` +
+      `Staff: ${s.name}\n` +
+      `Paid Days: ${calc.paidDays}/${calc.totalDays}\n` +
+      `Base Earned: ${money(calc.baseEarned)}\n` +
+      `Sunday Camp Pay: ${money(calc.campPay)}\n` +
+      `Extra Work Pay: ${money(calc.extraPay)}\n` +
+      `Deductions: ${money(calc.deduction)}\n` +
+      `Net Payable: ${money(calc.net)} (Disbursed ~${disbDate})\n\n` +
+      `Please review & submit your Salary Acceptance Voucher here:\n${link}`;
 
-    window.shareSlip = (staffId, month) => {
-      const r = computePayrollRows(month).find(x => x.staff.id === staffId);
-      if (!r) return;
-      const msg = [
-        `Dr. S. K. Sreekanth Dental Clinic (Reg. 2908)`,
-        `Salary Summary — ${month}`,
-        `Staff: ${r.staff.name} (${r.staff.role})`,
-        `Days Credited: ${r.units} / ${r.staff.workingDays || 26}`,
-        `PF+ESI: ${inr(r.pfEsi)} | Advances: ${inr(r.adv)}`,
-        `Net Payable: ${inr(r.netPay)}`
-      ].join("\n");
-      window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
-    };
+    const phone = s.phone.replace(/\D/g, '');
+    const waPhone = phone.length === 10 ? '91' + phone : phone;
+    window.open(`https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}`, '_blank');
+  }
 
-    document.getElementById("staffForm").addEventListener("submit", async e => {
-      e.preventDefault();
-      const id = document.getElementById("staffEditId").value || "staff_" + Date.now();
-      const member = {
-        id,
-        name: document.getElementById("staffName").value.trim(),
-        role: document.getElementById("staffRole").value.trim(),
-        phone: document.getElementById("staffPhone").value.trim(),
-        salary: Number(document.getElementById("staffSalary").value || 0),
-        workingDays: Number(document.getElementById("staffWorkingDays").value || 26),
-        leaveQuota: Number(document.getElementById("staffLeaveQuota").value || 12),
-        pf: Number(document.getElementById("staffPf").value || 0),
-        esi: Number(document.getElementById("staffEsi").value || 0),
-        joining: document.getElementById("staffJoining").value || ""
-      };
-      const idx = staffList.findIndex(x => x.id === id);
-      if (idx >= 0) staffList[idx] = member; else staffList.push(member);
-      saveLocal(); renderAll(); await upsertDoc("staff", member);
-      e.target.reset(); document.getElementById("staffEditId").value = "";
-      document.getElementById("staffWorkingDays").value = 26;
-      document.getElementById("staffLeaveQuota").value = 12;
-    });
+  // ---------- STAFF PUBLIC PAYSLIP & SIGNATURE VOUCHER ----------
+  function renderStaffSlipView(slipId, encoded) {
+    let p = null;
+    try {
+      p = JSON.parse(decodeURIComponent(escape(atob(encoded))));
+    } catch (e) {}
 
-    document.getElementById("cancelStaffEdit").addEventListener("click", () => {
-      document.getElementById("staffForm").reset(); document.getElementById("staffEditId").value = "";
-    });
-
-    document.getElementById("attendanceForm").addEventListener("submit", async e => {
-      e.preventDefault();
-      const staffId = document.getElementById("attStaffSelect").value;
-      const member = staffList.find(s => s.id === staffId);
-      if (!member) return alert("Add a staff member in Staff & Salary Setup first.");
-      const inTime = document.getElementById("attIn").value;
-      const outTime = document.getElementById("attOut").value;
-      const rec = {
-        id: "att_" + Date.now(),
-        staffId: member.id, staffName: member.name,
-        date: document.getElementById("attDate").value || todayStr(),
-        inTime, outTime, hours: calcHours(inTime, outTime),
-        status: document.getElementById("attStatus").value,
-        notes: document.getElementById("attNotes").value.trim(),
-        createdAt: Date.now()
-      };
-      attList.unshift(rec); saveLocal(); renderAll(); await upsertDoc("attendance", rec);
-      document.getElementById("attNotes").value = "";
-    });
-
-    document.getElementById("advanceForm").addEventListener("submit", async e => {
-      e.preventDefault();
-      const staffId = document.getElementById("advStaffSelect").value;
-      if (!staffId) return;
-      const adv = {
-        id: "adv_" + Date.now(), staffId,
-        month: document.getElementById("advMonth").value || monthStr(),
-        amount: Number(document.getElementById("advAmount").value || 0),
-        reason: document.getElementById("advReason").value.trim(),
-        createdAt: Date.now()
-      };
-      advList.unshift(adv); saveLocal(); renderAll(); await upsertDoc("advances", adv);
-      e.target.reset(); document.getElementById("advMonth").value = monthStr();
-    });
-
-    document.getElementById("shareDayWa").addEventListener("click", () => {
-      const d = document.getElementById("filterDate").value || document.getElementById("attDate").value || todayStr();
-      const dayRows = attList.filter(r => r.date === d);
-      const lines = [
-        `Dr. S. K. Sreekanth Dental Clinic — Attendance (${d})`,
-        ...(dayRows.length ? dayRows.map(r => `• ${r.staffName}: ${r.status} (${r.inTime || "-"}–${r.outTime || "-"})`) : ["No entries recorded."])
-      ];
-      window.open("https://wa.me/?text=" + encodeURIComponent(lines.join("\n")), "_blank");
-    });
-
-    function csvOut(name, rows) {
-      const csv = rows.map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
-      a.download = name; a.click();
+    const container = document.getElementById('staffSlipView');
+    if (!p) {
+      container.innerHTML = `<div class="slip-box"><div class="slip-body"><h3>Invalid or expired payslip link.</h3></div></div>`;
+      return;
     }
 
-    document.getElementById("exportAttCsv").addEventListener("click", () => {
-      csvOut("sks-attendance.csv", [["Date","Staff","In","Out","Hours","Status","Notes"], ...attList.map(r => [r.date,r.staffName,r.inTime,r.outTime,r.hours,r.status,r.notes])]);
-    });
+    const existing = state.vouchers[slipId];
+    container.innerHTML = `
+      <div class="slip-box">
+        <div class="slip-head">
+          <div>
+            <h2 style="margin:0;color:var(--gold);font-size:1.1rem;">DR. S. K. SREEKANTH DENTAL CLINIC</h2>
+            <small>Reg. No. 2908 • Salary Slip & Acceptance Voucher (${p.m})</small>
+          </div>
+          <button class="btn btn-gold btn-sm no-print" onclick="window.print()">Print / PDF</button>
+        </div>
+        <div class="slip-body">
+          <div class="slip-kv">
+            <div><strong>Staff Name:</strong> ${p.n}</div>
+            <div><strong>Designation:</strong> ${p.r || '-'}</div>
+            <div><strong>Month Cycle:</strong> ${p.m} (1st to ${p.td})</div>
+            <div><strong>Disbursement Date:</strong> ${p.d}</div>
+            <div><strong>Paid Days:</strong> ${p.pd} / ${p.td} (Absent: ${p.ab})</div>
+            <div><strong>Sunday Appts / Late:</strong> ${p.sa} / ${p.lt}</div>
+          </div>
 
-    document.getElementById("exportPayrollCsv").addEventListener("click", () => {
-      const m = document.getElementById("payrollMonth").value || monthStr();
-      const rows = computePayrollRows(m);
-      csvOut(`sks-payroll-${m}.csv`, [["Month","Staff","Role","Base","Days","PF+ESI","Advance","Net Pay"], ...rows.map(r => [m,r.staff.name,r.staff.role,r.base,r.units,Math.round(r.pfEsi),r.adv,Math.round(r.netPay)])]);
-    });
+          <table>
+            <tbody>
+              <tr><td>Base Salary Earned</td><td style="text-align:right;">${money(p.be)}</td></tr>
+              <tr><td>Sunday Camp Pay (Separate)</td><td style="text-align:right;">${money(p.cp)}</td></tr>
+              <tr><td>Extra Work Pay (Separate)</td><td style="text-align:right;">${money(p.ex)}</td></tr>
+              <tr><td>Advances / Deductions</td><td style="text-align:right;color:var(--err);">- ${money(p.dd)}</td></tr>
+              <tr style="background:#f1f5fb;font-weight:700;font-size:1rem;">
+                <td>Net Payable Salary</td><td style="text-align:right;color:var(--navy);">${money(p.net)}</td>
+              </tr>
+            </tbody>
+          </table>
 
-    document.getElementById("filterDate").addEventListener("change", e => { activeDateFilter = e.target.value; renderAll(); });
-    document.getElementById("clearFilterBtn").addEventListener("click", () => { activeDateFilter = ""; document.getElementById("filterDate").value = ""; renderAll(); });
-    document.getElementById("payrollMonth").addEventListener("change", renderAll);
+          <div id="voucherFormArea" style="margin-top:18px;padding-top:14px;border-top:2px solid var(--border);">
+            ${existing?.status === 'accepted'
+              ? `<div class="badge ok" style="font-size:0.9rem;padding:8px 12px;">Voucher Accepted by ${existing.signedName} on ${existing.acceptedAt}</div>`
+              : `
+                <h3 style="margin-top:0;color:var(--navy);">Salary Acceptance Voucher</h3>
+                <label style="display:flex;align-items:center;gap:8px;font-weight:500;margin-bottom:10px;">
+                  <input type="checkbox" id="vConfirm" style="width:auto;" />
+                  I confirm the attendance details and net salary amount of <strong>${money(p.net)}</strong> above.
+                </label>
+                <div class="grid">
+                  <div>
+                    <label>Full Name *</label>
+                    <input type="text" id="vName" value="${p.n}" />
+                  </div>
+                  <div>
+                    <label>Enter Your Staff PIN *</label>
+                    <input type="password" id="vPin" placeholder="PIN" />
+                  </div>
+                </div>
+                <label style="margin-top:10px;">Sign Below (Finger or Mouse)</label>
+                <canvas id="sigPad" class="sig-pad" width="600" height="140"></canvas>
+                <div class="row-actions" style="margin-top:10px;">
+                  <button class="btn btn-primary" onclick="submitVoucher('${slipId}','${p.pin}')">Submit Acceptance Voucher</button>
+                  <button class="btn btn-outline btn-sm" onclick="clearSig()">Clear Signature</button>
+                </div>
+              `
+            }
+          </div>
+        </div>
+      </div>
+    `;
 
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById(btn.dataset.tab).classList.add("active");
-      });
-    });
+    if (!existing || existing.status !== 'accepted') initSigPad();
+  }
 
-    function initFirebase() {
+  let sigCtx = null, drawing = false;
+  function initSigPad() {
+    const c = document.getElementById('sigPad');
+    if (!c) return;
+    sigCtx = c.getContext('2d');
+    sigCtx.lineWidth = 2;
+    sigCtx.strokeStyle = '#0B1F3A';
+    const pos = e => {
+      const r = c.getBoundingClientRect();
+      const t = e.touches ? e.touches[0] : e;
+      return { x: (t.clientX - r.left) * (c.width / r.width), y: (t.clientY - r.top) * (c.height / r.height) };
+    };
+    const start = e => { drawing = true; const p = pos(e); sigCtx.beginPath(); sigCtx.moveTo(p.x, p.y); e.preventDefault(); };
+    const move = e => { if (!drawing) return; const p = pos(e); sigCtx.lineTo(p.x, p.y); sigCtx.stroke(); e.preventDefault(); };
+    const end = () => { drawing = false; };
+    c.addEventListener('mousedown', start); c.addEventListener('mousemove', move); window.addEventListener('mouseup', end);
+    c.addEventListener('touchstart', start, { passive: false }); c.addEventListener('touchmove', move, { passive: false }); window.addEventListener('touchend', end);
+  }
+  function clearSig() {
+    const c = document.getElementById('sigPad');
+    if (c && sigCtx) sigCtx.clearRect(0, 0, c.width, c.height);
+  }
+  function submitVoucher(slipId, expectedPin) {
+    if (!document.getElementById('vConfirm').checked) { alert('Please tick the confirmation box.'); return; }
+    const name = document.getElementById('vName').value.trim();
+    const pin = document.getElementById('vPin').value.trim();
+    if (!name || pin !== String(expectedPin)) { alert('Invalid Name or Staff PIN.'); return; }
+    const c = document.getElementById('sigPad');
+    state.vouchers[slipId] = {
+      status: 'accepted',
+      signedName: name,
+      acceptedAt: new Date().toLocaleString('en-IN'),
+      signatureData: c ? c.toDataURL() : ''
+    };
+    saveState();
+    alert('Thank you! Your Salary Acceptance Voucher has been recorded.');
+    location.reload();
+  }
+
+  // ---------- SETTINGS / BACKUP ----------
+  function openSettings() {
+    document.getElementById('fbConfigInput').value = localStorage.getItem(FB_KEY) || '';
+    document.getElementById('settingsModal').classList.remove('hidden');
+  }
+  function closeSettings() {
+    document.getElementById('settingsModal').classList.add('hidden');
+  }
+  function saveFirebaseConfig() {
+    const val = document.getElementById('fbConfigInput').value.trim();
+    localStorage.setItem(FB_KEY, val);
+    document.getElementById('syncStatus').textContent = val ? 'Cloud Config Saved' : 'Local Sync Active';
+    closeSettings();
+  }
+  function exportBackup() {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `sks-attendance-backup-${todayStr()}.json`;
+    a.click();
+  }
+  function importBackup(e) {
+    const f = e.target.files[0];
+    if (!f) return;
+    const r = new FileReader();
+    r.onload = () => {
       try {
-        if (!window.firebase) throw new Error("No SDK");
-        if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
-        db = firebase.firestore();
-        db.collection("staff").onSnapshot(snap => { if (snap.docs.length) { staffList = snap.docs.map(d => d.data()); saveLocal(); renderAll(); } setSync("live", "Cloud Sync Live"); }, () => setSync("error", "Firestore Rules / Offline"));
-        db.collection("attendance").orderBy("createdAt", "desc").limit(300).onSnapshot(snap => { if (snap.docs.length) { attList = snap.docs.map(d => d.data()); saveLocal(); renderAll(); } setSync("live", "Cloud Sync Live"); }, () => setSync("error", "Firestore Rules / Offline"));
-        db.collection("advances").orderBy("createdAt", "desc").limit(300).onSnapshot(snap => { if (snap.docs.length) { advList = snap.docs.map(d => d.data()); saveLocal(); renderAll(); } }, () => {});
-      } catch (_) { setSync("", "Local Mode"); }
-    }
-
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
-    }
-
-    document.getElementById("attDate").value = todayStr();
-    document.getElementById("advMonth").value = monthStr();
-    document.getElementById("payrollMonth").value = monthStr();
-    updateClock(); setInterval(updateClock, 1000);
-    loadLocal(); initFirebase();
-  </script>
+        state = JSON.parse(r.result);
+        saveState();
+        alert('Backup restored!');
+        location.reload();
+      } catch (err) { alert('Invalid backup file.'); }
+    };
+    r.readAsText(f);
+  }
+</script>
 </body>
 </html>
