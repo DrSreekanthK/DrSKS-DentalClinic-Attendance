@@ -1,0 +1,13 @@
+{
+  "name": "Dr. S. K. Sreekanth Dental Clinic - Attendance",
+  "short_name": "SKS Attendance",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0B1F3A",
+  "theme_color": "#0B1F3A",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "logo.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "logo.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
