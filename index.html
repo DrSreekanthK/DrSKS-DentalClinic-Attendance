@@ -1038,8 +1038,9 @@
     tbody.innerHTML = list.map(s => {
       const rec = dayRec[s.id] || { status: '', in: '', out: '' };
       const sub = daySubs[s.id];
+      const subTimes = (sub?.subIn || sub?.subOut) ? ` • In: ${sub.subIn ? formatTime12(sub.subIn) : '--'} Out: ${sub.subOut ? formatTime12(sub.subOut) : '--'}` : '';
       const subNote = sub?.approved
-        ? `<br><span class="badge ok" style="margin-top:4px;">Sub: ${sub.subName} (${money(sub.payAmount)})</span>`
+        ? `<br><span class="badge ok" style="margin-top:4px;">Sub: ${sub.subName} (${money(sub.payAmount)})${subTimes}</span>`
         : '';
       const gpsNote = rec.inDist != null ? `<br><small style="color:var(--ok);">GPS In: ${Math.round(rec.inDist)}m</small>` : '';
       return `
@@ -1640,7 +1641,43 @@
   // =========================================================================
   async function initStaffPortal(staffId, token) {
     const box = document.getElementById('staffPortalView');
-    box.innerHTML = `<div class="card"><h2>Loading your attendance portal…</h2></div>`;
+    // Substitute Shift Duty cards for today (if this staff is covering for someone else)
+    const mySubDuties = [];
+    Object.entries(state.substitutions?.[today] || {}).forEach(([origId, sub]) => {
+      if (sub?.approved && sub.type === 'existing' && sub.subStaffId === staff.id) {
+        const origStaff = state.staff.find(s => s.id === origId);
+        mySubDuties.push({ origId, origName: origStaff?.name || origId, shift: origStaff ? `${formatTime12(origStaff.shiftStart)} – ${formatTime12(origStaff.shiftEnd)}` : '', sub });
+      }
+    });
+    const subDutyHtml = mySubDuties.map(d => {
+      const sIn = d.sub.subIn || '';
+      const sOut = d.sub.subOut || '';
+      return `
+        <div class="card" style="border:2px solid var(--gold);background:#fffdf5;">
+          <h2 style="margin-bottom:4px;color:var(--navy);">🔄 Substitute Duty: ${d.origName}</h2>
+          <div style="font-size:0.84rem;color:var(--muted);margin-bottom:10px;">
+            Covering shift: <strong>${d.shift || 'Assigned'}</strong> • Allocated Pay: <strong>${money(d.sub.payAmount)}</strong>
+          </div>
+          <div class="grid" style="grid-template-columns:1fr 1fr;">
+            <div>
+              ${sIn
+                ? `<div class="badge ok" style="width:100%;justify-content:center;padding:12px;font-size:0.9rem;">✓ Sub Punched In<br>${formatTime12(sIn)}</div>`
+                : `<button class="btn btn-primary btn-lg" onclick="staffCastSubPunch('${staff.id}','${d.origId}','in')">Sub Punch In</button>`}
+            </div>
+            <div>
+              ${sOut
+                ? `<div class="badge ok" style="width:100%;justify-content:center;padding:12px;font-size:0.9rem;">✓ Sub Punched Out<br>${formatTime12(sOut)}</div>`
+                : `<button class="btn btn-gold btn-lg" ${!sIn ? 'disabled style="opacity:0.5;"' : ''} onclick="staffCastSubPunch('${staff.id}','${d.origId}','out')">Sub Punch Out</button>`}
+            </div>
+          </div>
+          <p style="font-size:0.77rem;color:var(--muted);margin:8px 0 0;">
+            Requires clinic 10–20m GPS check. Locked once punched.
+          </p>
+        </div>
+      `;
+    }).join('');
+
+    box.innerHTML = `${subDutyHtml}` + `<div class="card"><h2>Loading your attendance portal…</h2></div>`;
 
     if (db) {
       try {
@@ -1828,6 +1865,58 @@
     state.attendance[today][staffId].status = 'P';
     if (type === 'in') state.attendance[today][staffId].inDist = dist;
     else state.attendance[today][staffId].outDist = dist;
+
+    saveState(true);
+    await pushClinicData();
+    renderStaffPersonalDashboard(staff);
+  }
+
+  async function staffCastSubPunch(subStaffId, origStaffId, type) {
+    const msgEl = document.getElementById('staffPunchMsg');
+    const staff = state.staff.find(s => s.id === subStaffId);
+    const today = todayStr();
+    const sub = state.substitutions?.[today]?.[origStaffId];
+    if (!staff || !sub) { alert('Substitute assignment not found for today.'); return; }
+
+    const field = type === 'in' ? 'subIn' : 'subOut';
+    if (sub[field]) { alert('Already punched for this substitute shift.'); return; }
+
+    // Strict 10–20m GPS Geofence check
+    const lat0 = state.settings?.clinicLat;
+    const lng0 = state.settings?.clinicLng;
+    const maxR = Math.min(20, Math.max(10, Number(state.settings?.geofenceRadius || 15)));
+
+    let dist = null;
+    if (lat0 != null && lng0 != null) {
+      if (msgEl) { msgEl.className = 'alert-banner'; msgEl.textContent = '📍 Checking your GPS location against the clinic…'; }
+      try {
+        const pos = await getCurrentPositionPromise();
+        dist = distanceMeters(pos.coords.latitude, pos.coords.longitude, lat0, lng0);
+        if (dist > maxR) {
+          if (msgEl) { msgEl.className = 'alert-banner err'; msgEl.textContent = `✕ Sub punch blocked: You are ${Math.round(dist)}m away from the clinic. Must be within ${maxR}m.`; }
+          alert(`Sub punch blocked: You are ${Math.round(dist)}m away from the clinic. Must be within ${maxR}m.`);
+          return;
+        }
+      } catch (e) {
+        if (msgEl) { msgEl.className = 'alert-banner err'; msgEl.textContent = '✕ ' + e.message; }
+        alert(e.message);
+        return;
+      }
+    } else {
+      alert('Clinic GPS location has not been set by Dr. S. K. Sreekanth yet. Cannot punch.');
+      return;
+    }
+
+    const now = new Date();
+    const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+    sub[field] = hhmm;
+    if (type === 'in') sub.subInDist = dist; else sub.subOutDist = dist;
+
+    // Also mirror the timestamp into the absent staff row for Admin visibility (keeps status SUB)
+    if (!state.attendance[today]) state.attendance[today] = {};
+    if (!state.attendance[today][origStaffId]) state.attendance[today][origStaffId] = { status: 'SUB', in: '', out: '' };
+    state.attendance[today][origStaffId][type] = hhmm;
+    state.attendance[today][origStaffId].status = 'SUB';
 
     saveState(true);
     await pushClinicData();
