@@ -1641,43 +1641,7 @@
   // =========================================================================
   async function initStaffPortal(staffId, token) {
     const box = document.getElementById('staffPortalView');
-    // Substitute Shift Duty cards for today (if this staff is covering for someone else)
-    const mySubDuties = [];
-    Object.entries(state.substitutions?.[today] || {}).forEach(([origId, sub]) => {
-      if (sub?.approved && sub.type === 'existing' && sub.subStaffId === staff.id) {
-        const origStaff = state.staff.find(s => s.id === origId);
-        mySubDuties.push({ origId, origName: origStaff?.name || origId, shift: origStaff ? `${formatTime12(origStaff.shiftStart)} – ${formatTime12(origStaff.shiftEnd)}` : '', sub });
-      }
-    });
-    const subDutyHtml = mySubDuties.map(d => {
-      const sIn = d.sub.subIn || '';
-      const sOut = d.sub.subOut || '';
-      return `
-        <div class="card" style="border:2px solid var(--gold);background:#fffdf5;">
-          <h2 style="margin-bottom:4px;color:var(--navy);">🔄 Substitute Duty: ${d.origName}</h2>
-          <div style="font-size:0.84rem;color:var(--muted);margin-bottom:10px;">
-            Covering shift: <strong>${d.shift || 'Assigned'}</strong> • Allocated Pay: <strong>${money(d.sub.payAmount)}</strong>
-          </div>
-          <div class="grid" style="grid-template-columns:1fr 1fr;">
-            <div>
-              ${sIn
-                ? `<div class="badge ok" style="width:100%;justify-content:center;padding:12px;font-size:0.9rem;">✓ Sub Punched In<br>${formatTime12(sIn)}</div>`
-                : `<button class="btn btn-primary btn-lg" onclick="staffCastSubPunch('${staff.id}','${d.origId}','in')">Sub Punch In</button>`}
-            </div>
-            <div>
-              ${sOut
-                ? `<div class="badge ok" style="width:100%;justify-content:center;padding:12px;font-size:0.9rem;">✓ Sub Punched Out<br>${formatTime12(sOut)}</div>`
-                : `<button class="btn btn-gold btn-lg" ${!sIn ? 'disabled style="opacity:0.5;"' : ''} onclick="staffCastSubPunch('${staff.id}','${d.origId}','out')">Sub Punch Out</button>`}
-            </div>
-          </div>
-          <p style="font-size:0.77rem;color:var(--muted);margin:8px 0 0;">
-            Requires clinic 10–20m GPS check. Locked once punched.
-          </p>
-        </div>
-      `;
-    }).join('');
-
-    box.innerHTML = `${subDutyHtml}` + `<div class="card"><h2>Loading your attendance portal…</h2></div>`;
+    box.innerHTML = `<div class="card"><h2>Loading your attendance portal…</h2></div>`;
 
     if (db) {
       try {
