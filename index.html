@@ -1719,6 +1719,23 @@
     localStorage.setItem(STAFF_LOCK_KEY, JSON.stringify({ id: staff.id, tok: staff.token, name: staff.name }));
     applyStaffManifest(staff.name, staff.id, staff.token);
     renderStaffPersonalDashboard(staff);
+
+    if (db && !window._sksStaffListenerAttached) {
+      window._sksStaffListenerAttached = true;
+      db.collection('clinicData').doc('main').onSnapshot(doc => {
+        if (!doc.exists) return;
+        const data = doc.data();
+        const prevWaive = !!(state.substitutions?.[todayStr()]?.[staff.id]?.waiveLate);
+        const prevOverride = state.substitutions?.[todayStr()]?.[staff.id]?.overrideInTime || '';
+        applyRemoteClinicData(data);
+        const curStaff = state.staff.find(s => s.id === staff.id) || staff;
+        const curSub = state.substitutions?.[todayStr()]?.[staff.id];
+        if (curSub && (curSub.waiveLate !== prevWaive || (curSub.overrideInTime || '') !== prevOverride)) {
+          sessionStorage.setItem('sks_waiver_ack_' + todayStr() + '_' + staff.id, '0');
+        }
+        renderStaffPersonalDashboard(curStaff);
+      }, err => { console.warn('Staff live listener error:', err); });
+    }
   }
 
   async function activateStaffDevice(staffId, token) {
@@ -1767,17 +1784,31 @@
       const sIn = d.sub.subIn || '';
       const sOut = d.sub.subOut || '';
       const lateWaived = !!d.sub.waiveLate;
+      const overrideTime = d.sub.overrideInTime || '';
+      const displayTime = overrideTime ? formatTime12(overrideTime) : (sIn ? formatTime12(sIn) : '--');
+      const ackKey = 'sks_waiver_ack_' + today + '_' + staff.id;
+      const showNotice = lateWaived || !!overrideTime;
+      const noticeHtml = showNotice ? `
+        <div class="alert-banner ok" style="margin-bottom:10px;justify-content:space-between;">
+          <div>
+            ✓ <strong>Late Waiver Approved:</strong> Your substitute punch-in for <strong>${d.origName}</strong> is excused from Late Marks${overrideTime ? ` and updated to <strong>${formatTime12(overrideTime)}</strong>` : ''}.
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="sessionStorage.setItem('${ackKey}','1');this.parentElement.remove();">OK</button>
+        </div>
+      ` : '';
       return `
         <div class="card" style="border:2px solid var(--gold);background:#fffdf5;">
+          ${sessionStorage.getItem(ackKey) === '1' ? '' : noticeHtml}
           <h2 style="margin-bottom:4px;color:var(--navy);">🔄 Substitute Duty: ${d.origName}</h2>
           <div style="font-size:0.84rem;color:var(--muted);margin-bottom:10px;">
             Covering shift: <strong>${d.shift || 'Assigned'}</strong> • Allocated Pay: <strong>${money(d.sub.payAmount)}</strong>
             ${lateWaived ? ' • <span class="badge ok">On-Time Excused</span>' : ''}
+            ${overrideTime ? ` • <span class="badge navy">Recorded In: ${formatTime12(overrideTime)}</span>` : ''}
           </div>
           <div class="grid" style="grid-template-columns:1fr 1fr;">
             <div>
               ${sIn
-                ? `<div class="badge ok" style="width:100%;justify-content:center;padding:12px;font-size:0.9rem;">✓ Sub Punched In<br>${formatTime12(sIn)}</div>`
+                ? `<div class="badge ok" style="width:100%;justify-content:center;padding:12px;font-size:0.9rem;">✓ Sub Punched In<br>${displayTime}</div>`
                 : `<button class="btn btn-primary btn-lg" onclick="staffCastSubPunch('${staff.id}','${d.origId}','in')">Sub Punch In</button>`}
             </div>
             <div>
