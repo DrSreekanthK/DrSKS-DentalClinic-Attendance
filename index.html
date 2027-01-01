@@ -581,6 +581,14 @@
       <label>Day's Salary Allocation (₹)</label>
       <input type="number" id="subPayAmount" min="0" />
     </div>
+    <div style="margin-top:12px;padding:10px;background:#fffdf5;border:1px solid #f0d77b;border-radius:8px;">
+      <label>Admin Punch-In Time Override (Optional — e.g., 16:00 for 4:00 PM)</label>
+      <input type="time" id="subOverrideIn" placeholder="16:00" />
+      <label style="display:flex;align-items:center;gap:8px;margin-top:8px;font-weight:600;">
+        <input type="checkbox" id="subWaiveLate" style="width:auto;" />
+        Do not mark substitute punch-in as Late (App/System Delay Excused)
+      </label>
+    </div>
     <label style="display:flex;align-items:center;gap:8px;margin-top:12px;font-weight:600;">
       <input type="checkbox" id="subApproved" style="width:auto;" checked />
       Doctor / Admin Approved Substitution
@@ -1038,7 +1046,7 @@
     tbody.innerHTML = list.map(s => {
       const rec = dayRec[s.id] || { status: '', in: '', out: '' };
       const sub = daySubs[s.id];
-      const subTimes = (sub?.subIn || sub?.subOut) ? ` • In: ${sub.subIn ? formatTime12(sub.subIn) : '--'} Out: ${sub.subOut ? formatTime12(sub.subOut) : '--'}` : '';
+      const subTimes = (sub?.subIn || sub?.subOut) ? ` • In: ${sub.subIn ? formatTime12(sub.subIn) : '--'} Out: ${sub.subOut ? formatTime12(sub.subOut) : '--'}${sub.waiveLate ? ' (Excused)' : ''}` : '';
       const subNote = sub?.approved
         ? `<br><span class="badge ok" style="margin-top:4px;">Sub: ${sub.subName} (${money(sub.payAmount)})${subTimes}</span>`
         : '';
@@ -1073,7 +1081,9 @@
     const tags = [];
     if (rec.in && staff.shiftStart) {
       const diff = toMinutes(rec.in) - toMinutes(staff.shiftStart);
-      tags.push(diff > 5 ? `<span class="badge err">Late ${diff}m</span>` : `<span class="badge ok">On Time</span>`);
+      if (diff > 5 && !rec.waiveLate) tags.push(`<span class="badge err">Late ${diff}m</span>`);
+      else if (diff > 5 && rec.waiveLate) tags.push(`<span class="badge ok">On Time (Excused)</span>`);
+      else tags.push(`<span class="badge ok">On Time</span>`);
     }
     if (rec.out && staff.shiftEnd) {
       const diff = toMinutes(staff.shiftEnd) - toMinutes(rec.out);
@@ -1306,6 +1316,8 @@
     document.getElementById('subExtName').value = cur?.subName || '';
     document.getElementById('subExtPhone').value = cur?.subPhone || '';
     document.getElementById('subPayAmount').value = cur?.payAmount ?? dayPay;
+    document.getElementById('subOverrideIn').value = cur?.overrideInTime || '16:00';
+    document.getElementById('subWaiveLate').checked = cur ? !!cur.waiveLate : true;
     document.getElementById('subApproved').checked = cur ? !!cur.approved : true;
 
     toggleSubType();
@@ -1333,7 +1345,20 @@
     }
     if (!state.substitutions) state.substitutions = {};
     if (!state.substitutions[date]) state.substitutions[date] = {};
-    state.substitutions[date][staffId] = { approved, type, subStaffId, subName, subPhone, payAmount };
+    const overrideInTime = document.getElementById('subOverrideIn').value || '';
+    const waiveLate = document.getElementById('subWaiveLate').checked;
+    const prevSub = state.substitutions[date][staffId] || {};
+    state.substitutions[date][staffId] = {
+      ...prevSub,
+      approved, type, subStaffId, subName, subPhone, payAmount,
+      overrideInTime, waiveLate
+    };
+    if (overrideInTime && state.attendance[date]?.[staffId]?.in) {
+      state.attendance[date][staffId].in = overrideInTime;
+    }
+    if (state.attendance[date]?.[staffId]) {
+      state.attendance[date][staffId].waiveLate = waiveLate;
+    }
     if (!state.attendance[date]) state.attendance[date] = {};
     state.attendance[date][staffId] = { ...(state.attendance[date][staffId] || {}), status: 'SUB' };
     const origName = state.staff.find(s => s.id === staffId)?.name || staffId;
@@ -1412,7 +1437,7 @@
       Object.values(daySubs).forEach(sub => {
         if (sub?.approved && sub.type === 'existing' && sub.subStaffId === staff.id) subInPay += Number(sub.payAmount || 0);
       });
-      if (rec?.in && staff.shiftStart && (toMinutes(rec.in) - toMinutes(staff.shiftStart)) > 5) lateCount++;
+      if (rec?.in && staff.shiftStart && !rec.waiveLate && (toMinutes(rec.in) - toMinutes(staff.shiftStart)) > 5) lateCount++;
     }
     const paidDays = Math.max(0, totalDays - absentDays - subOutDays);
     const baseEarned = Math.round(paidDays * perDay);
@@ -1724,7 +1749,51 @@
       ? myLeaves.map(l => `<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);font-size:0.84rem;"><span><strong>${l.date}</strong> — ${l.reason || ''}</span><span class="badge ${l.status === 'approved' ? 'ok' : l.status === 'rejected' ? 'err' : 'warn'}">${l.status}</span></div>`).join('')
       : `<div style="font-size:0.83rem;color:var(--muted);">No leave requests submitted.</div>`;
 
-    box.innerHTML = `
+    // Substitute Shift Duty cards for today (if this staff is covering for someone else)
+    const mySubDuties = [];
+    Object.entries(state.substitutions?.[today] || {}).forEach(([origId, sub]) => {
+      if (sub?.approved && sub.type === 'existing' && sub.subStaffId === staff.id) {
+        const origStaff = state.staff.find(s => s.id === origId);
+        mySubDuties.push({
+          origId,
+          origName: origStaff?.name || origId,
+          shiftStart: origStaff?.shiftStart || '16:00',
+          shift: origStaff ? `${formatTime12(origStaff.shiftStart)} – ${formatTime12(origStaff.shiftEnd)}` : '',
+          sub
+        });
+      }
+    });
+    const subDutyHtml = mySubDuties.map(d => {
+      const sIn = d.sub.subIn || '';
+      const sOut = d.sub.subOut || '';
+      const lateWaived = !!d.sub.waiveLate;
+      return `
+        <div class="card" style="border:2px solid var(--gold);background:#fffdf5;">
+          <h2 style="margin-bottom:4px;color:var(--navy);">🔄 Substitute Duty: ${d.origName}</h2>
+          <div style="font-size:0.84rem;color:var(--muted);margin-bottom:10px;">
+            Covering shift: <strong>${d.shift || 'Assigned'}</strong> • Allocated Pay: <strong>${money(d.sub.payAmount)}</strong>
+            ${lateWaived ? ' • <span class="badge ok">On-Time Excused</span>' : ''}
+          </div>
+          <div class="grid" style="grid-template-columns:1fr 1fr;">
+            <div>
+              ${sIn
+                ? `<div class="badge ok" style="width:100%;justify-content:center;padding:12px;font-size:0.9rem;">✓ Sub Punched In<br>${formatTime12(sIn)}</div>`
+                : `<button class="btn btn-primary btn-lg" onclick="staffCastSubPunch('${staff.id}','${d.origId}','in')">Sub Punch In</button>`}
+            </div>
+            <div>
+              ${sOut
+                ? `<div class="badge ok" style="width:100%;justify-content:center;padding:12px;font-size:0.9rem;">✓ Sub Punched Out<br>${formatTime12(sOut)}</div>`
+                : `<button class="btn btn-gold btn-lg" ${!sIn ? 'disabled style="opacity:0.5;"' : ''} onclick="staffCastSubPunch('${staff.id}','${d.origId}','out')">Sub Punch Out</button>`}
+            </div>
+          </div>
+          <p style="font-size:0.77rem;color:var(--muted);margin:8px 0 0;">
+            Requires clinic 10–20m GPS check. Locked once punched.
+          </p>
+        </div>
+      `;
+    }).join('');
+
+    box.innerHTML = `${subDutyHtml}
       <div class="card">
         <h2 style="margin-bottom:4px;">${staff.name}</h2>
         <div style="font-size:0.85rem;color:var(--muted);margin-bottom:10px;">
@@ -1882,6 +1951,67 @@
     state.attendance[today][origStaffId][type] = hhmm;
     state.attendance[today][origStaffId].status = 'SUB';
 
+    saveState(true);
+    await pushClinicData();
+    renderStaffPersonalDashboard(staff);
+  }
+
+  async function staffCastSubPunch(subStaffId, origStaffId, type) {
+    const msgEl = document.getElementById('staffPunchMsg');
+    const staff = state.staff.find(s => s.id === subStaffId);
+    const today = todayStr();
+    const sub = state.substitutions?.[today]?.[origStaffId];
+    if (!staff || !sub) { alert('Substitute assignment not found for today.'); return; }
+
+    const field = type === 'in' ? 'subIn' : 'subOut';
+    if (sub[field]) { alert('Already punched for this substitute shift.'); return; }
+
+    const lat0 = state.settings?.clinicLat;
+    const lng0 = state.settings?.clinicLng;
+    const maxR = Math.min(20, Math.max(10, Number(state.settings?.geofenceRadius || 15)));
+
+    let dist = null;
+    if (lat0 != null && lng0 != null) {
+      if (msgEl) { msgEl.className = 'alert-banner'; msgEl.textContent = '📍 Checking your GPS location against the clinic…'; }
+      try {
+        const pos = await getCurrentPositionPromise();
+        dist = distanceMeters(pos.coords.latitude, pos.coords.longitude, lat0, lng0);
+        if (dist > maxR) {
+          if (msgEl) { msgEl.className = 'alert-banner err'; msgEl.textContent = `✕ Sub punch blocked: You are ${Math.round(dist)}m away from the clinic. Must be within ${maxR}m.`; }
+          alert(`Sub punch blocked: You are ${Math.round(dist)}m away from the clinic. Must be within ${maxR}m.`);
+          return;
+        }
+      } catch (e) {
+        if (msgEl) { msgEl.className = 'alert-banner err'; msgEl.textContent = '✕ ' + e.message; }
+        alert(e.message);
+        return;
+      }
+    } else {
+      alert('Clinic GPS location has not been set by Dr. S. K. Sreekanth yet. Cannot punch.');
+      return;
+    }
+
+    const now = new Date();
+    const actualHhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+    const origStaff = state.staff.find(s => s.id === origStaffId);
+    const recordedHhmm = (type === 'in' && sub.overrideInTime) ? sub.overrideInTime : actualHhmm;
+
+    sub[field] = recordedHhmm;
+    if (type === 'in') {
+      sub.subInActual = actualHhmm;
+      sub.subInDist = dist;
+    } else {
+      sub.subOutActual = actualHhmm;
+      sub.subOutDist = dist;
+    }
+
+    if (!state.attendance[today]) state.attendance[today] = {};
+    if (!state.attendance[today][origStaffId]) state.attendance[today][origStaffId] = { status: 'SUB', in: '', out: '' };
+    state.attendance[today][origStaffId][type] = recordedHhmm;
+    state.attendance[today][origStaffId].status = 'SUB';
+    if (type === 'in' && sub.waiveLate) state.attendance[today][origStaffId].waiveLate = true;
+
+    logAudit('Substitute Punch Cast', `${staff.name} punched ${type.toUpperCase()} for ${origStaff?.name || origStaffId} on ${today} (recorded ${formatTime12(recordedHhmm)}, actual ${formatTime12(actualHhmm)})`);
     saveState(true);
     await pushClinicData();
     renderStaffPersonalDashboard(staff);
